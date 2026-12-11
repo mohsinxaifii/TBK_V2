@@ -129,10 +129,7 @@
           "settings": {
             "illustration": "pdp-claim-bhatti",
             "label": "Slow-cooked in \ntraditional Bhatti",
-            "label_mobile": "Slow cooked in Bhatti",
-            "products": [
-              "handmade-bhujia"
-            ]
+            "label_mobile": "Slow cooked in Bhatti"
           }
         },
         "claim_salt": {
