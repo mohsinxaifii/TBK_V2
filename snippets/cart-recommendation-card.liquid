@@ -57,11 +57,18 @@
   endif
 -%}
 
-<li class="cart-recommendations__item">
+<li class="cart-recommendations__item"{% unless card_linkable %} data-addon-popup="{{ recommendation.handle }}"{% endunless %}>
   {%- if card_linkable -%}
     <a href="{{ card_url }}" class="cart-recommendations__link">
   {%- else -%}
-    <span class="cart-recommendations__link">
+    {%- comment -%} Add-ons open their detail popup instead (snippets/addon-popup.liquid). {%- endcomment -%}
+    <span
+      class="cart-recommendations__link"
+      data-addon-popup-open
+      tabindex="0"
+      aria-haspopup="dialog"
+      aria-label="{{ recommendation.title | escape }}: details"
+    >
   {%- endif -%}
     {%- if card_media -%}
       <span class="cart-recommendations__media">

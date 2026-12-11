@@ -834,7 +834,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Cormorant+Garamond:wght@600&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Splash&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Cormorant+Garamond:wght@600&family=Raleway:wght@400&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Splash&display=swap"
       rel="stylesheet"
     >
     <!-- Gokwik theme code start -->
@@ -998,5 +998,11 @@
       {%- endcomment -%}
       <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    {%- comment -%}
+      Gathri/Jhola detail popups, opened from their cards in the PDP upsell rail
+      and the cart drawer (any page, since the drawer is everywhere).
+    {%- endcomment -%}
+    {% render 'addon-popup' %}
   </body>
 </html>

@@ -947,13 +947,15 @@ class AddToCart extends HTMLElement {
 
   onClickHandler() {
     const variantId = this.dataset.variantId;
+    // Optional data-quantity (the add-on popup's stepper sets it); cards add one.
+    const quantity = Math.max(1, parseInt(this.dataset.quantity, 10) || 1);
 
     if (variantId) {
       if (document.body.classList.contains('template-cart') || !theme.shopSettings.cartDrawer) {
         Shopify.postLink(theme.routes.cart_add_url, {
           parameters: {
             id: variantId,
-            quantity: 1
+            quantity: quantity
           },
         });
         return;
@@ -965,7 +967,7 @@ class AddToCart extends HTMLElement {
 
       const body = JSON.stringify({
         id: variantId,
-        quantity: 1,
+        quantity: quantity,
         sections: sections,
         sections_url: window.location.pathname
       });
