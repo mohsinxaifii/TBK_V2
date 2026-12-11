@@ -449,25 +449,14 @@
         "padding_bottom": 0
       }
     },
-    "custom_image_content_cDqBtQ": {
-      "type": "custom-image-content",
-      "blocks": {
-        "slide_karigars_3": {
-          "type": "slide",
-          "settings": {
-            "portrait": "shopify://shop_images/Frame_1321317929_1.jpg",
-            "header": "BEHIND THE CRAFT",
-            "title": "The Karigars",
-            "content": "<p>For <strong>Dhiman Singhji, </strong>the work has never been about making more, but making it right. Years of practice have shaped a way of working where the hand leads, and the eye decides when a batch is ready. There is a quiet satisfaction in knowing that the method remains unchanged. In a time where most things are made by machines, he believes there are still a few who understand the value of craft done by hand. To him, it is not just preparation, but a responsibility to keep the original form of these recipes intact.<br/><br/></p>"
-          }
-        }
-      },
-      "block_order": [
-        "slide_karigars_3"
-      ],
-      "name": "Custom Image Content",
+    "custom_inset_video_karigars": {
+      "type": "custom-inset-image",
+      "name": "Karigars Video",
       "settings": {
-        "bg_image": "shopify://shop_images/Frame_1321317927.jpg"
+        "video": "shopify://files/videos/TBK KARIGAR HORIZONTAL.mp4",
+        "video_ratio_desktop": "1.7778",
+        "video_mobile": "shopify://files/videos/TBK KARIGAR AD 9-16 FOR WEBSITE.mp4",
+        "video_ratio_mobile": "0.5625"
       }
     },
     "custom_bg_heading_ykifF8": {
@@ -507,7 +496,7 @@
     "custom_images_grid_carousal_9HXCxw",
     "custom_blogs_carousel_LcgrGA",
     "custom_home_testimonials_hpAUPY",
-    "custom_image_content_cDqBtQ",
+    "custom_inset_video_karigars",
     "custom_bg_heading_ykifF8",
     "custom_intro_popup"
   ]
