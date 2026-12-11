@@ -8,6 +8,16 @@
   Usage:
   {% render 'product-media-modal' %}
 {% endcomment %}
+{%- liquid
+  comment
+    Draft theme: today's product tiles live in custom.gallery_v2 (file list) so the
+    live store's product photos stay untouched. Falls back to the product media.
+  endcomment
+  assign gallery_media = product.media
+  if product.metafields.custom.gallery_v2.value != blank
+    assign gallery_media = product.metafields.custom.gallery_v2.value
+  endif
+-%}
 
 <product-modal id="ProductModal-{{ section.id }}" class="product-media-modal media-modal">
   <div
@@ -39,7 +49,7 @@
         endif
       -%}
 
-      {%- for media in product.media -%}
+      {%- for media in gallery_media -%}
         {%- liquid
           if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
             assign variant_image = true

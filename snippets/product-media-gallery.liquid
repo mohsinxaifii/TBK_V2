@@ -10,9 +10,19 @@
   Usage:
   {% render 'product-media-gallery' %}
 {% endcomment %}
+{%- liquid
+  comment
+    Draft theme: today's product tiles live in custom.gallery_v2 (file list) so the
+    live store's product photos stay untouched. Falls back to the product media.
+  endcomment
+  assign gallery_media = product.media
+  if product.metafields.custom.gallery_v2.value != blank
+    assign gallery_media = product.metafields.custom.gallery_v2.value
+  endif
+-%}
 
 {%- liquid
-  if section.settings.hide_variants and variant_images.size == product.media.size
+  if section.settings.hide_variants and variant_images.size == gallery_media.size
     assign single_media_visible = true
   endif
 
@@ -20,7 +30,7 @@
     assign single_media_visible = true
   endif
 
-  assign media_count = product.media.size
+  assign media_count = gallery_media.size
   if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
     assign media_count = media_count | minus: variant_images.size | plus: 1
   endif
@@ -86,7 +96,7 @@
           %}
         </li>
       {%- endif -%}
-      {%- for media in product.media -%}
+      {%- for media in gallery_media -%}
         {% if media_position >= limit
           or media_position >= 1
           and section.settings.hide_variants
@@ -252,7 +262,7 @@
             </button>
           </li>
         {%- endif -%}
-        {%- for media in product.media -%}
+        {%- for media in gallery_media -%}
           {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
             {%- liquid
               capture media_index

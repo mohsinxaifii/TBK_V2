@@ -2,7 +2,10 @@
 <script src="{{ 'bullets-scroller.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
-  assign bullets = product.metafields.custom.top_bullets.value
+  assign bullets = product.metafields.custom.top_bullets_v2.value
+  if bullets == blank
+    assign bullets = product.metafields.custom.top_bullets.value
+  endif
   if bullets == blank and section.settings.fallback_bullets != blank
     assign bullets = section.settings.fallback_bullets | split: newline
   endif

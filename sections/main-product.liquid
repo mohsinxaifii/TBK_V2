@@ -218,13 +218,19 @@
                     {%- endif -%}
                   </p>
                 {%- when 'description' -%}
-                  {%- if product.description != blank -%}
+                  {%- liquid
+                    assign product_description = product.metafields.custom.description_v2.value
+                    if product_description == blank
+                      assign product_description = product.description
+                    endif
+                  -%}
+                  {%- if product_description != blank -%}
                     <product-description-toggle
                       class="product__description-wrapper quick-add-hidden"
                       {{ block.shopify_attributes }}
                     >
                       <div class="product__description rte">
-                        {{ product.description }}
+                        {{ product_description }}
                       </div>
                       <div class="product__description-toggle-wrap">
                         <button

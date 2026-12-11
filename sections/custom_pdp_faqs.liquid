@@ -22,7 +22,8 @@
     without a matching answer is skipped rather than rendered empty.
   {%- endcomment -%}
   {%- assign faq_questions = product.metafields.custom.faq_questions.value -%}
-  {%- assign faq_answers = product.metafields.custom.faq_answers.value -%}
+  {%- assign faq_answers = product.metafields.custom.faq_answers_v2.value -%}
+  {%- if faq_answers == blank -%}{%- assign faq_answers = product.metafields.custom.faq_answers.value -%}{%- endif -%}
 
   <div class="pdp-faqs-left">
     <h2 class="pdp-faqs-heading">{{ section.settings.heading }}</h2>
