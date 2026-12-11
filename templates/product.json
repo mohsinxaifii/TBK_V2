@@ -113,21 +113,7 @@
           "settings": {
             "illustration": "pdp-claim-oil",
             "label": "Made in \nOmega rich oil",
-            "label_mobile": "Made in Omega rich Oil",
-            "products": [
-              "paraat-bhujia"
-            ]
-          }
-        },
-        "claim_oil_handmade": {
-          "type": "bullet",
-          "settings": {
-            "illustration": "pdp-claim-oil",
-            "label": "Made in high Oleic \nsunflower oil",
-            "label_mobile": "Made with Sunflower Oleic oil",
-            "products": [
-              "handmade-bhujia"
-            ]
+            "label_mobile": "Made in Omega rich Oil"
           }
         },
         "claim_fresh_oil": {
@@ -168,7 +154,6 @@
       },
       "block_order": [
         "claim_oil_paraat",
-        "claim_oil_handmade",
         "claim_fresh_oil",
         "claim_bhatti",
         "claim_salt",

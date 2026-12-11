@@ -47,31 +47,25 @@
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_27_59_PM_1.png",
-            "title": "Made in high Oleic sunflower oil",
-            "floater": "High oleic sunflower oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia."
+            "title": "Made in \nOmega Rich Oil",
+            "floater": "Omega rich oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia.",
+            "title_mobile": "Made in Omega Rich Oil"
           }
         },
         "value_iXAcUw": {
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_29_49_PM_1.png",
-            "title": "No re-use of oil, for purity of taste",
-            "floater": "Fresh oil is used for every batch, keeping the flavour clean and balanced."
-          }
-        },
-        "value_8pQkUR": {
-          "type": "value",
-          "settings": {
-            "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_31_29_PM_1.png",
-            "title": "Slow-cooked in traditional Bhatti",
-            "floater": "Each batch is slow-cooked in a traditional bhatti, allowing the heat to be carefully controlled throughout."
+            "title": "No re-use of oil, \nfor purity of taste",
+            "floater": "Fresh oil is used for every batch, keeping the flavour clean and balanced.",
+            "title_mobile": "Fresh Oil for purity of taste"
           }
         },
         "value_W467ek": {
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_33_11_PM_1.png",
-            "title": "Made with low sodium salt",
+            "title": "Made with \nlow sodium salt",
             "floater": "Low sodium salt keeps the seasoning measured, allowing the flavour of the ingredients to remain clear."
           }
         },
@@ -79,15 +73,15 @@
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_35_34_PM_1.png",
-            "title": "Prepared by skilled hands in batches",
-            "floater": "Each batch is prepared by experienced hands, carrying forward a craft passed down through generations."
+            "title": "Prepared by skilled \nhands in batches",
+            "floater": "Each batch is prepared by experienced hands, carrying forward a craft passed down through generations.",
+            "title_mobile": "Prepared by skilled hands"
           }
         }
       },
       "block_order": [
         "value_DE3bCT",
         "value_iXAcUw",
-        "value_8pQkUR",
         "value_W467ek",
         "value_8mgV7n"
       ],

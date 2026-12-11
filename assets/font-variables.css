@@ -364,6 +364,11 @@
    --font-pdp-fold2-claim-line-height-mobile: 24px;
    --font-pdp-fold2-claim-letter-spacing-mobile: 0.64px;
 
+   /* custom-home-values: same claims layout as pdp_fold_2, but the labels
+     are Cormorant Garamond SemiBold 16/20 (Figma 2887:3838). */
+   --font-family-home-values-title: 'Cormorant Garamond', serif;
+   --font-home-values-title-weight: var(--font-weight-semibold);
+
    /* custom_pdp_faqs: FAQ accordion */
    --font-pdp-faqs-summary-weight-mobile: var(--font-weight-light);
 
