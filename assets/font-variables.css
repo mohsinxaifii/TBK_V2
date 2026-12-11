@@ -349,10 +349,20 @@
    --font-reviews-trust-size-mobile: 12px;
    --font-reviews-trust-weight-mobile: var(--font-weight-medium);
 
-   /* pdp_fold_2: second-fold heading + bullet list */
-   --font-pdp-fold2-heading-weight-mobile: var(--font-weight-medium);
-   --font-pdp-fold2-bullet-size: 20px;
-   --font-pdp-fold2-answer-size: 20px;
+   /* pdp_fold_2: claims grid. Heading Baskerville Regular 72/80 at 4%
+     (32/36 on mobile); claim text Helvetica Neue Regular 16/20 (16/24 at
+     4% on mobile). Figma 3508:5792 / 3835:4794. */
+   --font-pdp-fold2-heading-size: 72px;
+   --font-pdp-fold2-heading-line-height: 80px;
+   --font-pdp-fold2-heading-letter-spacing: 2.88px;
+   --font-pdp-fold2-heading-size-mobile: 32px;
+   --font-pdp-fold2-heading-line-height-mobile: 36px;
+   --font-pdp-fold2-heading-letter-spacing-mobile: 1.28px;
+   --font-pdp-fold2-claim-size: 16px;
+   --font-pdp-fold2-claim-line-height: 20px;
+   --font-pdp-fold2-claim-size-mobile: 16px;
+   --font-pdp-fold2-claim-line-height-mobile: 24px;
+   --font-pdp-fold2-claim-letter-spacing-mobile: 0.64px;
 
    /* custom_pdp_faqs: FAQ accordion */
    --font-pdp-faqs-summary-weight-mobile: var(--font-weight-light);
