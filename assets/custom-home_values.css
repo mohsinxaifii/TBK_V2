@@ -1,20 +1,11 @@
-/* Same claims layout as the PDP (pdp_fold_2.css): Figma 3508:5792 desktop,
-   3835:4794 mobile. Heading/claim tokens are shared with it. */
 .custom-home_values-container {
-    background-color: #fffdee;
+    background-color: #F7EEE5;
 }
 
 .custom-home_values-heading {
     margin: 0;
-    width: 100%;
-    max-width: none;
-    text-align: center;
-    font-family: var(--font-family-display);
-    font-size: var(--font-pdp-fold2-heading-size);
-    line-height: var(--font-pdp-fold2-heading-line-height);
-    letter-spacing: var(--font-pdp-fold2-heading-letter-spacing);
-    font-weight: var(--font-weight-regular);
-    color: #181818;
+    padding: 120px 0 20px;
+    width: 70%;
 }
 
 .custom-home_values-inner {
@@ -23,49 +14,39 @@
     justify-content: center;
     align-items: center;
     gap: 40px;
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding-bottom: 120px;
 }
 
 .custom-home_values-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
     text-align: center;
-    width: 156px;
+    width: 17%;
 }
 
 .custom-home_values-item-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 36px;
-    width: 100%;
+    justify-content: space-between;
+    align-items: start;
 }
 
-/* The illustrations are stretched to fill the arch box, as in Figma. */
 .custom-home_values-icon {
-    display: block;
-    width: 156px;
-    height: 262px;
-    object-fit: fill;
+    display: flex;
+    width: 100%;
+    height: auto;
 }
 
 .custom-home_values-title {
     color: #181818;
     text-align: center;
-    margin: 0;
-    width: 100%;
-    font-family: var(--font-family-home-values-title);
-    font-size: var(--font-pdp-fold2-claim-size);
-    line-height: var(--font-pdp-fold2-claim-line-height);
-    font-weight: var(--font-home-values-title-weight);
-}
-
-.custom-home_values-title--mobile {
-    display: none;
+    margin: 15px 0 0;
+    font-size: var(--font-value-title-size);
+    font-family: var(--font-family-body);
+    width: 90%;
+    line-height: var(--font-body-line-height);
+    font-weight: 300;
 }
 
 @media screen and (min-width: 990px) and (hover: hover) and (pointer: fine) {
@@ -135,67 +116,35 @@
 }
 
 @media screen and (max-width: 749px) {
+    .custom-home_values-item--extra {
+        display: flex;
+        width: 18% !important;
+        padding-bottom: 30px;
+    }
+
     .custom-home_values-heading {
-        font-size: var(--font-pdp-fold2-heading-size-mobile);
-        line-height: var(--font-pdp-fold2-heading-line-height-mobile);
-        letter-spacing: var(--font-pdp-fold2-heading-letter-spacing-mobile);
+        padding: 40px 0 4px;
+        width: 100%;
     }
 
     .custom-home_values-inner {
-        padding: 64px 40px;
+        gap: 28px;
+        padding-bottom: 44px;
     }
 
     .custom-home_values-item-container {
-        display: grid;
-        grid-template-columns: repeat(2, 96px);
-        justify-content: center;
-        gap: 24px;
-        width: 322px;
-        max-width: 100%;
-    }
-
-    /* Five values: three on top, two below with the sun between them. */
-    .custom-home_values-item-container--count-5 {
-        grid-template-columns: repeat(3, 96px);
-        justify-content: space-between;
-        column-gap: 16px;
-    }
-
-    .custom-home_values-item--extra {
-        display: flex;
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: center;
-        width: 52px;
-        margin-top: 61px;
-    }
-
-    .custom-home_values-item--extra .custom-home_values-icon {
-        width: 52px;
-        height: 52px;
+        row-gap: 32px;
+        width: 93%;
+        align-items: center;
     }
 
     .custom-home_values-item {
-        gap: 12px;
-        width: 96px;
-    }
-
-    .custom-home_values-icon {
-        width: 96px;
-        height: 161px;
+        width: 30%;
     }
 
     .custom-home_values-title {
-        font-size: var(--font-pdp-fold2-claim-size-mobile);
-        line-height: var(--font-pdp-fold2-claim-line-height-mobile);
-        letter-spacing: var(--font-pdp-fold2-claim-letter-spacing-mobile);
-    }
-
-    .custom-home_values-title--desktop {
-        display: none;
-    }
-
-    .custom-home_values-title--mobile {
-        display: block;
+        margin-top: 14px;
+        font-size: var(--font-value-title-size-mobile);
+        line-height: var(--font-value-title-line-height-mobile);
     }
 }

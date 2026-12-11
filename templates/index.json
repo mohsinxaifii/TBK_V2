@@ -16,8 +16,8 @@
         "media_type": "video",
         "banner_image": "shopify://shop_images/Wireframe_-_4_1_b731baef-29b5-4baf-ba49-6ecb7f7b7d0a.jpg",
         "mobile_banner_image": "shopify://shop_images/Frame_5.jpg",
-        "banner_video": "shopify://files/videos/TBK BRAND FILM WEB V.mp4",
-        "mobile_banner_video": "shopify://files/videos/TBK BRAND FILM MOB V 2.mp4"
+        "banner_video": "shopify://files/videos/Brand FILM FOR WINDOW FINAL.mp4",
+        "mobile_banner_video": "shopify://files/videos/BRAND FILM FOR MOBILE FINAL.mp4"
       }
     },
     "custom_featured_product_rwnxPP": {
@@ -47,25 +47,31 @@
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_27_59_PM_1.png",
-            "title": "Made in \nOmega Rich Oil",
-            "floater": "Omega rich oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia.",
-            "title_mobile": "Made in Omega Rich Oil"
+            "title": "Made in high Oleic sunflower oil",
+            "floater": "High oleic sunflower oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia."
           }
         },
         "value_iXAcUw": {
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_29_49_PM_1.png",
-            "title": "No re-use of oil, \nfor purity of taste",
-            "floater": "Fresh oil is used for every batch, keeping the flavour clean and balanced.",
-            "title_mobile": "Fresh Oil for purity of taste"
+            "title": "No re-use of oil, for purity of taste",
+            "floater": "Fresh oil is used for every batch, keeping the flavour clean and balanced."
+          }
+        },
+        "value_8pQkUR": {
+          "type": "value",
+          "settings": {
+            "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_31_29_PM_1.png",
+            "title": "Slow-cooked in traditional Bhatti",
+            "floater": "Each batch is slow-cooked in a traditional bhatti, allowing the heat to be carefully controlled throughout."
           }
         },
         "value_W467ek": {
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_33_11_PM_1.png",
-            "title": "Made with \nlow sodium salt",
+            "title": "Made with low sodium salt",
             "floater": "Low sodium salt keeps the seasoning measured, allowing the flavour of the ingredients to remain clear."
           }
         },
@@ -73,15 +79,15 @@
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_35_34_PM_1.png",
-            "title": "Prepared by skilled \nhands in batches",
-            "floater": "Each batch is prepared by experienced hands, carrying forward a craft passed down through generations.",
-            "title_mobile": "Prepared by skilled hands"
+            "title": "Prepared by skilled hands in batches",
+            "floater": "Each batch is prepared by experienced hands, carrying forward a craft passed down through generations."
           }
         }
       },
       "block_order": [
         "value_DE3bCT",
         "value_iXAcUw",
+        "value_8pQkUR",
         "value_W467ek",
         "value_8mgV7n"
       ],
@@ -449,14 +455,25 @@
         "padding_bottom": 0
       }
     },
-    "custom_inset_video_karigars": {
-      "type": "custom-inset-image",
-      "name": "Karigars Video",
+    "custom_image_content_cDqBtQ": {
+      "type": "custom-image-content",
+      "blocks": {
+        "slide_karigars_3": {
+          "type": "slide",
+          "settings": {
+            "portrait": "shopify://shop_images/Frame_1321317929_1.jpg",
+            "header": "BEHIND THE CRAFT",
+            "title": "The Karigars",
+            "content": "<p>For <strong>Dhiman Singhji, </strong>the work has never been about making more, but making it right. Years of practice have shaped a way of working where the hand leads, and the eye decides when a batch is ready. There is a quiet satisfaction in knowing that the method remains unchanged. In a time where most things are made by machines, he believes there are still a few who understand the value of craft done by hand. To him, it is not just preparation, but a responsibility to keep the original form of these recipes intact.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "slide_karigars_3"
+      ],
+      "name": "Custom Image Content",
       "settings": {
-        "video": "shopify://files/videos/TBK KARIGAR HORIZONTAL.mp4",
-        "video_ratio_desktop": "1.7778",
-        "video_mobile": "shopify://files/videos/TBK KARIGAR AD 9-16 FOR WEBSITE.mp4",
-        "video_ratio_mobile": "0.5625"
+        "bg_image": "shopify://shop_images/Frame_1321317927.jpg"
       }
     },
     "custom_bg_heading_ykifF8": {
@@ -496,7 +513,7 @@
     "custom_images_grid_carousal_9HXCxw",
     "custom_blogs_carousel_LcgrGA",
     "custom_home_testimonials_hpAUPY",
-    "custom_inset_video_karigars",
+    "custom_image_content_cDqBtQ",
     "custom_bg_heading_ykifF8",
     "custom_intro_popup"
   ]

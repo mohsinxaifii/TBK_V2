@@ -41,18 +41,3 @@
   object-fit: cover;
   object-position: center;
 }
-
-/* Separate desktop/mobile videos: show the one for the viewport. */
-.custom-inset-image-video--mobile {
-  display: none;
-}
-
-@media screen and (max-width: 768px) {
-  .custom-inset-image-video--desktop {
-    display: none;
-  }
-
-  .custom-inset-image-video--mobile {
-    display: block;
-  }
-}

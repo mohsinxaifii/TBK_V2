@@ -1188,13 +1188,16 @@
   register('.pdp-fold-2-container', {
     prep(ctx) {
       ctx.heading = prepHeading($('.pdp-fold-2-heading', ctx.root));
-      ctx.bullets = prep($$('.pdp-fold-2-bullet, .pdp-fold-2-ornament', ctx.root), { autoAlpha: 0, y: -24 });
+      ctx.bullets = prep($$('.pdp-fold-2-bullet', ctx.root), { autoAlpha: 0, y: -24 });
+      ctx.right = $('.pdp-fold-2-right', ctx.root);
+      prep([ctx.right], { autoAlpha: 0, y: -36 });
     },
     build(ctx) {
       onEnter(ctx.root, () => {
         const tl = gsap.timeline();
         maskRise(tl, ctx.heading, 0);
         fadeRise(tl, ctx.bullets, 0.3, { duration: 0.9, stagger: 0.09 });
+        fadeRise(tl, ctx.right, 0.25, { duration: 1.2 });
       });
     },
   });

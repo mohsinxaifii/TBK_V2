@@ -5,20 +5,11 @@
   class="custom-home_values-container"
 >
   <div class="page-width custom-home_values-inner">
-    <h2 class="section-heading custom-home_values-heading">{{ section.settings.section_heading | newline_to_br }}</h2>
-    {%- liquid
-      assign value_count = 0
-      for block in section.blocks
-        if block.settings.icon and block.settings.title
-          assign value_count = value_count | plus: 1
-        endif
-      endfor
-    -%}
-    <div class="custom-home_values-item-container custom-home_values-item-container--count-{{ value_count }}">
+    <h2 class="section-heading custom-home_values-heading">{{ section.settings.section_heading }}</h2>
+    <div class="custom-home_values-item-container">
       {% for block in section.blocks %}
         {% if block.settings.icon and block.settings.title %}
-          {% comment %} The sun ornament fills the gap in the 3 + 2 mobile layout, so only five values need it. {% endcomment %}
-          {% if forloop.last and value_count == 5 %}
+          {% if forloop.last %}
             <div class="custom-home_values-item custom-home_values-item--extra">
               <img
                 loading="lazy"
@@ -26,8 +17,6 @@
                 decoding="async"
                 src="https://cdn.shopify.com/s/files/1/0764/0953/6706/files/Vector_13.png?v=1784200077"
                 alt=""
-                width="52"
-                height="52"
                 class="custom-home_values-icon custom-home_values-icon--extra"
               >
             </div>
@@ -37,20 +26,11 @@
               loading="lazy"
           fetchpriority="low"
               decoding="async"
-              src="{{ block.settings.icon | image_url: width: 480 }}"
-              alt="{{ block.settings.title | escape }}"
-              width="156"
-              height="262"
+              src="{{ block.settings.icon | image_url }}"
+              alt="{{ block.settings.title }}"
               class="custom-home_values-icon"
             >
-            {%- liquid
-              assign title_mobile = block.settings.title_mobile
-              if title_mobile == blank
-                assign title_mobile = block.settings.title | newline_to_br | replace: '<br />', ' '
-              endif
-            -%}
-            <p class="custom-home_values-title custom-home_values-title--desktop">{{ block.settings.title | newline_to_br }}</p>
-            <p class="custom-home_values-title custom-home_values-title--mobile">{{ title_mobile }}</p>
+            <p class="custom-home_values-title">{{ block.settings.title }}</p>
             {%- if block.settings.floater != blank -%}
               <div class="custom-home_values-cursor-tag" aria-hidden="true">
                 <span class="custom-home_values-cursor-tag-flip">
@@ -72,10 +52,9 @@
   "name": "Custom Home Values",
   "settings": [
     {
-      "type": "textarea",
+      "type": "text",
       "id": "section_heading",
-      "label": "Section Heading",
-      "info": "Line breaks are kept."
+      "label": "Section Heading"
     }
   ],
   "blocks": [
@@ -89,16 +68,9 @@
           "label": "Icon"
         },
         {
-          "type": "textarea",
-          "id": "title",
-          "label": "Title",
-          "info": "Line breaks are kept."
-        },
-        {
           "type": "text",
-          "id": "title_mobile",
-          "label": "Title (mobile)",
-          "info": "Optional. Defaults to the title above."
+          "id": "title",
+          "label": "Title"
         },
         {
           "type": "text",

@@ -33,19 +33,6 @@
   if section.settings.video_ratio_desktop != blank
     assign ratio_desktop = section.settings.video_ratio_desktop
   endif
-
-  comment
-    An optional mobile video swaps in at <=768px, in its own box ratio. Only
-    the video matching the viewport plays (custom-inset-image.js); neither
-    autoplays from markup, so the hidden one never downloads past metadata.
-  endcomment
-  assign has_mobile_video = false
-  if has_video and section.settings.video_mobile != blank
-    assign has_mobile_video = true
-    if section.settings.video_ratio_mobile != blank
-      assign ratio_mobile = section.settings.video_ratio_mobile
-    endif
-  endif
 -%}
 
 <div class="custom-inset-image-section">
@@ -56,28 +43,7 @@
         style="--inset-ratio: {{ ratio_desktop }}; --inset-ratio-mobile: {{ ratio_mobile }};"
       {%- endif -%}
     >
-      {%- if has_mobile_video -%}
-        {{
-          section.settings.video
-          | video_tag:
-            class: 'custom-inset-image-video custom-inset-image-video--desktop',
-            loop: true,
-            muted: true,
-            controls: false,
-            playsinline: true,
-            preload: 'metadata'
-        }}
-        {{
-          section.settings.video_mobile
-          | video_tag:
-            class: 'custom-inset-image-video custom-inset-image-video--mobile',
-            loop: true,
-            muted: true,
-            controls: false,
-            playsinline: true,
-            preload: 'metadata'
-        }}
-      {%- elsif has_video -%}
+      {%- if has_video -%}
         {{
           section.settings.video
           | video_tag:
@@ -129,19 +95,7 @@
       "type": "text",
       "id": "video_ratio_desktop",
       "label": "Video aspect ratio (desktop)",
-      "info": "Optional. Width divided by height, e.g. 2.5 for a shorter band. Leave blank to match the desktop image."
-    },
-    {
-      "type": "video",
-      "id": "video_mobile",
-      "label": "Video (mobile)",
-      "info": "Optional. Shown instead of the video above on screens up to 768px wide."
-    },
-    {
-      "type": "text",
-      "id": "video_ratio_mobile",
-      "label": "Video aspect ratio (mobile)",
-      "info": "Optional, only used with a mobile video. Width divided by height, e.g. 1 for square. Leave blank to match the mobile image."
+      "info": "Optional. Width divided by height, e.g. 2.5 for a shorter band. Leave blank to match the desktop image. Mobile always follows the mobile image."
     },
     {
       "type": "image_picker",

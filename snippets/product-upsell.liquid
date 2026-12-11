@@ -82,18 +82,11 @@
             assign upsell_linkable = false
           endif
         -%}
-        <li class="product-upsell__item"{% unless upsell_linkable %} data-addon-popup="{{ upsell.handle }}"{% endunless %}>
+        <li class="product-upsell__item">
           {%- if upsell_linkable -%}
             <a href="{{ upsell.url }}" class="product-upsell__media" tabindex="-1" aria-hidden="true">
           {%- else -%}
-            {%- comment -%} Add-ons open their detail popup instead (snippets/addon-popup.liquid). {%- endcomment -%}
-            <span
-              class="product-upsell__media"
-              data-addon-popup-open
-              tabindex="0"
-              aria-haspopup="dialog"
-              aria-label="{{ upsell.title | escape }}: details"
-            >
+            <span class="product-upsell__media">
           {%- endif -%}
           {%- if upsell_media -%}
             {{

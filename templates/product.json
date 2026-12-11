@@ -108,57 +108,53 @@
     "pdp_fold_2_NqQJ3V": {
       "type": "pdp_fold_2",
       "blocks": {
-        "claim_oil_paraat": {
+        "bullet_ygJwxf": {
           "type": "bullet",
           "settings": {
-            "illustration": "pdp-claim-oil",
-            "label": "Made in \nOmega rich oil",
-            "label_mobile": "Made in Omega rich Oil"
+            "bullet_text": "Made in high oleic sunflower oil",
+            "bullet_content": "<p>High oleic sunflower oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia.</p>"
           }
         },
-        "claim_fresh_oil": {
+        "bullet_pA86gH": {
           "type": "bullet",
           "settings": {
-            "illustration": "pdp-claim-fresh-oil",
-            "label": "No re-use of oil, \nfor purity of taste",
-            "label_mobile": "Fresh Oil for purity of taste"
+            "bullet_text": "No re-use of oil, for purity of taste",
+            "bullet_content": "<p>Fresh oil is used for every batch, keeping the flavour clean and balanced.</p>"
           }
         },
-        "claim_bhatti": {
+        "bullet_WXYB7z": {
           "type": "bullet",
           "settings": {
-            "illustration": "pdp-claim-bhatti",
-            "label": "Slow-cooked in \ntraditional Bhatti",
-            "label_mobile": "Slow cooked in Bhatti"
+            "bullet_text": "Slow-cooked in traditional Bhatti",
+            "bullet_content": "<p>Each batch is slow-cooked in a traditional bhatti, allowing the heat to be carefully controlled throughout.</p>"
           }
         },
-        "claim_salt": {
+        "bullet_Pch9ha": {
           "type": "bullet",
           "settings": {
-            "illustration": "pdp-claim-salt",
-            "label": "Made with \nlow sodium salt",
-            "label_mobile": ""
+            "bullet_text": "Made with low sodium salt",
+            "bullet_content": "<p>Low sodium salt keeps the seasoning measured, allowing the flavour of the ingredients to remain clear.</p>"
           }
         },
-        "claim_hands": {
+        "bullet_TwH9Cf": {
           "type": "bullet",
           "settings": {
-            "illustration": "pdp-claim-hands",
-            "label": "Prepared by skilled \nhands in batches",
-            "label_mobile": "Prepared by skilled hands"
+            "bullet_text": "Prepared by skilled hands in batches",
+            "bullet_content": "<p>Each batch is prepared by experienced hands, carrying forward a craft passed down through generations.</p>"
           }
         }
       },
       "block_order": [
-        "claim_oil_paraat",
-        "claim_fresh_oil",
-        "claim_bhatti",
-        "claim_salt",
-        "claim_hands"
+        "bullet_ygJwxf",
+        "bullet_pA86gH",
+        "bullet_WXYB7z",
+        "bullet_Pch9ha",
+        "bullet_TwH9Cf"
       ],
-      "name": "PDP Claims",
+      "name": "PDP Fold 2",
       "settings": {
-        "pdp_fold_2_left_heading": "Prepared with discipline that\nremains unchanged."
+        "pdp_fold_2_left_heading": "Prepared with a discipline that remains unchanged.",
+        "pdp_fold_2_right_image": "shopify://shop_images/Frame_1321317983_2_602e62dc-e34b-427f-b59e-db390e7b3d0a.png"
       }
     },
     "custom_audio_player_9bp7pg": {
