@@ -48,8 +48,8 @@
   endif
 -%}
 
-<div class="custom-inset-image-section">
-  <div class="page-width">
+<div class="custom-inset-image-section{% if section.settings.full_width %} custom-inset-image-section--full{% endif %}">
+  <div class="{% unless section.settings.full_width %}page-width{% endunless %}">
     <div
       class="custom-inset-image-wrap{% if has_video %} custom-inset-image-wrap--video{% endif %}"
       {%- if has_video and ratio_desktop != blank %}
@@ -124,6 +124,13 @@
       "id": "video",
       "label": "Video",
       "info": "Optional. Replaces the image and is cover-filled into the same box, sized from the image's aspect ratio — so keep the images set even when using a video."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "info": "Edge to edge. A video then shows at its own height, uncropped, and the aspect ratio settings are ignored.",
+      "default": false
     },
     {
       "type": "text",

@@ -456,7 +456,8 @@
         "video": "shopify://files/videos/TBK KARIGAR HORIZONTAL.mp4",
         "video_ratio_desktop": "1.7778",
         "video_mobile": "shopify://files/videos/TBK KARIGAR AD 9-16 FOR WEBSITE.mp4",
-        "video_ratio_mobile": "0.5625"
+        "video_ratio_mobile": "0.5625",
+        "full_width": true
       }
     },
     "custom_bg_heading_ykifF8": {

@@ -56,3 +56,14 @@
     display: block;
   }
 }
+
+/* Full width (section setting): edge to edge, and a video keeps its own
+   ratio -- no box ratio, no cover crop -- so nothing is cut from any edge. */
+.custom-inset-image-section--full .custom-inset-image-wrap--video {
+  aspect-ratio: auto;
+}
+
+.custom-inset-image-section--full .custom-inset-image-video {
+  height: auto;
+  object-fit: contain;
+}
