@@ -67,3 +67,8 @@
   height: auto;
   object-fit: contain;
 }
+
+/* Sound button (section setting): clicking the film toggles sound too. */
+.custom-inset-image-wrap[data-video-sound] .custom-inset-image-video {
+  cursor: pointer;
+}

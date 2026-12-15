@@ -1,5 +1,9 @@
 {{ 'custom-inset-image.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'custom-inset-image.js' | asset_url }}" defer="defer"></script>
+{%- if section.settings.video != blank and section.settings.sound_toggle -%}
+  {{ 'custom-banner-audio.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'custom-banner-audio.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 {%- comment -%}
   Video is optional and per-instance: this section also renders on the wishlist
@@ -52,6 +56,7 @@
   <div class="{% unless section.settings.full_width %}page-width{% endunless %}">
     <div
       class="custom-inset-image-wrap{% if has_video %} custom-inset-image-wrap--video{% endif %}"
+      {%- if has_video and section.settings.sound_toggle %} data-video-sound{% endif %}
       {%- if has_video and ratio_desktop != blank %}
         style="--inset-ratio: {{ ratio_desktop }}; --inset-ratio-mobile: {{ ratio_mobile }};"
       {%- endif -%}
@@ -106,6 +111,9 @@
       {%- else -%}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'custom-inset-image-img placeholder-svg' }}
       {%- endif -%}
+      {%- if has_video and section.settings.sound_toggle -%}
+        {%- render 'video-sound-toggle' -%}
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -124,6 +132,13 @@
       "id": "video",
       "label": "Video",
       "info": "Optional. Replaces the image and is cover-filled into the same box, sized from the image's aspect ratio — so keep the images set even when using a video."
+    },
+    {
+      "type": "checkbox",
+      "id": "sound_toggle",
+      "label": "Mute/unmute button",
+      "info": "Adds the home brand film's sound button to the video. The video starts muted.",
+      "default": false
     },
     {
       "type": "checkbox",

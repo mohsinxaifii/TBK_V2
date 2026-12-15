@@ -454,6 +454,7 @@
       "type": "custom-inset-image",
       "name": "Karigars Video",
       "settings": {
+        "sound_toggle": true,
         "video": "shopify://files/videos/TBK KARIGAR HORIZONTAL.mp4",
         "video_ratio_desktop": "1.7778",
         "video_mobile": "shopify://files/videos/TBK KARIGAR AD 9-16 FOR WEBSITE.mp4",

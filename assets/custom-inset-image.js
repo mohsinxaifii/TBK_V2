@@ -22,6 +22,19 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileQuery.addEventListener('change', syncVideos);
   }
 
+  // Same sound control as the home brand film (custom-banner-audio.js), on
+  // instances with the "Mute/unmute button" setting on.
+  if (window.TBKVideoSound) {
+    document.querySelectorAll('.custom-inset-image-wrap[data-video-sound]').forEach((wrap) => {
+      window.TBKVideoSound.attach({
+        root: wrap.closest('.custom-inset-image-section') || wrap,
+        container: wrap,
+        muteButton: wrap.querySelector('.custom-banner-mute-toggle'),
+        videos: Array.from(wrap.querySelectorAll('.custom-inset-image-video')),
+      });
+    });
+  }
+
   document.querySelectorAll('.custom-inset-image-section').forEach((section) => {
     // site-animations.js claims this section and runs the richer
     // signature reveal instead.
