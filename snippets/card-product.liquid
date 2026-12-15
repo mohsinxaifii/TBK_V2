@@ -35,10 +35,16 @@
     endcomment
     assign card_featured = card_product.featured_media
     assign card_second = card_product.media[1]
-    assign card_v2 = card_product.metafields.custom.gallery_v2.value
-    if card_v2 != blank
+    assign card_v2 = card_product.metafields.custom.gallery_v2.value | where: 'media_type', 'image'
+    if card_v2.size > 1
+      comment
+        Cover is tile 2; hover shows tile 1.
+      endcomment
+      assign card_featured = card_v2[1]
+      assign card_second = card_v2[0]
+    elsif card_v2 != blank
       assign card_featured = card_v2 | first
-      assign card_second = card_v2[1]
+      assign card_second = nil
     endif
   -%}
   {%- liquid

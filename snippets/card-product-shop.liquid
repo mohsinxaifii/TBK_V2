@@ -22,6 +22,20 @@
   # Every image on the product, so the card can slide through them. Videos and
   # 3D models are filtered out: this is a flat image track, not a media player.
   assign card_media = card_product.media | where: 'media_type', 'image'
+
+  # Draft theme: today's tiles live in custom.gallery_v2. Cards lead with tile 2
+  # (the tin with the bowl), then the rest in order: 2, 1, 3, 4, 5, 6.
+  # where: turns the metafield list into a plain array, so size/slice work on it.
+  assign card_v2 = card_product.metafields.custom.gallery_v2.value | where: 'media_type', 'image'
+  if card_v2.size > 1
+    assign card_v2_first = card_v2 | slice: 0, 1
+    assign card_v2_cover = card_v2 | slice: 1, 1
+    assign card_v2_rest = card_v2 | slice: 2, 50
+    assign card_media = card_v2_cover | concat: card_v2_first | concat: card_v2_rest
+  elsif card_v2.size == 1
+    assign card_media = card_v2
+  endif
+  assign card_cover = card_media | first | default: card_product.featured_media
   assign media_count = card_media.size
 -%}
 
@@ -36,13 +50,13 @@
   "title": {{ card_product.title | json }},
   "url": {{ card_product.url | json }},
   "bestseller": {{ is_bestseller | json }},
-  "imageAlt": {{ card_product.featured_media.alt | json }},
-  "image360": {{ card_product.featured_media | image_url: width: 360 | json }},
-  "image533": {{ card_product.featured_media | image_url: width: 533 | json }},
-  "image720": {{ card_product.featured_media | image_url: width: 720 | json }},
-  "imageFull": {{ card_product.featured_media | image_url | json }},
-  "imageWidth": {{ card_product.featured_media.width | json }},
-  "imageHeight": {{ card_product.featured_media.height | json }},
+  "imageAlt": {{ card_cover.alt | json }},
+  "image360": {{ card_cover | image_url: width: 360 | json }},
+  "image533": {{ card_cover | image_url: width: 533 | json }},
+  "image720": {{ card_cover | image_url: width: 720 | json }},
+  "imageFull": {{ card_cover | image_url | json }},
+  "imageWidth": {{ card_cover.width | json }},
+  "imageHeight": {{ card_cover.height | json }},
   "currentVariantId": {{ current_variant.id | json }},
   "variantsCount": {{ card_product.variants_count | json }},
   "variants": [
