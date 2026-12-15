@@ -124,14 +124,6 @@
             "label_mobile": "Fresh Oil for purity of taste"
           }
         },
-        "claim_bhatti": {
-          "type": "bullet",
-          "settings": {
-            "illustration": "pdp-claim-bhatti",
-            "label": "Slow-cooked in \ntraditional Bhatti",
-            "label_mobile": "Slow cooked in Bhatti"
-          }
-        },
         "claim_salt": {
           "type": "bullet",
           "settings": {
@@ -152,7 +144,6 @@
       "block_order": [
         "claim_oil_paraat",
         "claim_fresh_oil",
-        "claim_bhatti",
         "claim_salt",
         "claim_hands"
       ],
