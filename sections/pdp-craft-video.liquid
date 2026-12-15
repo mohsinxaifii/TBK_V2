@@ -1,4 +1,5 @@
 {{ 'pdp-craft-video.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pdp-craft-video.js' | asset_url }}" defer="defer"></script>
 
 {%- comment -%}
   "The Craft Behind The Crunch" -- Figma 3902:4588 (desktop, 1440x900:
@@ -13,6 +14,13 @@
 {%- liquid
   assign video = section.settings.video
   assign video_source = video.sources | where: 'format', 'mp4' | sort: 'width' | last
+
+  # Shopify caps portrait renditions at 606x1080, which is soft at half the
+  # desktop width. Desktop plays the uploaded original instead (same id under
+  # /videos/c/o/v/); pdp-craft-video.js falls back to the rendition if that
+  # URL ever fails. Phones keep the rendition, so they never pull the full file.
+  assign video_id = video_source.url | split: '/' | last | split: '.' | first
+  assign video_original_url = 'https://cdn.shopify.com/videos/c/o/v/' | append: video_id | append: '.mp4'
   assign image = section.settings.image
   assign image_mobile = section.settings.image_mobile | default: image
 -%}
@@ -66,15 +74,14 @@
     {%- if video_source -%}
       <video
         class="pdp-craft__video"
-        autoplay
         muted
         loop
         playsinline
         preload="metadata"
+        data-src-desktop="{{ video_original_url }}"
+        data-src-mobile="{{ video_source.url }}"
         {% if video.preview_image %}poster="{{ video.preview_image | image_url: width: 1080 }}"{% endif %}
-      >
-        <source src="{{ video_source.url }}" type="{{ video_source.mime_type }}">
-      </video>
+      ></video>
     {%- endif -%}
   </div>
 </section>

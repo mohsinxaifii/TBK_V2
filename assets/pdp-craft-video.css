@@ -12,7 +12,7 @@
 
 .pdp-craft__panel {
   position: relative;
-  z-index: 1; /* the large circle runs over the video */
+  z-index: 1;
   min-width: 0;
   background-color: #fffdee;
 }
@@ -29,7 +29,9 @@
 .pdp-craft__eyebrow {
   margin: 0;
   font-family: var(--font-family-label);
-  font-weight: var(--font-weight-bold);
+  /* Figma's Proxima Nova Alt Bold is the file the theme registers as 500
+     (ProximaNovaA-500.ttf is "Bold"; the 700 file is actually Black). */
+  font-weight: var(--font-weight-medium);
   font-size: clamp(12px, 1.111vw, var(--font-pdp-craft-eyebrow-size));
   line-height: 2;
   letter-spacing: 0.4em;
@@ -88,6 +90,7 @@
 
 .pdp-craft__media {
   position: relative;
+  z-index: 2; /* above the large circle, which tucks under the video */
   min-width: 0;
   overflow: hidden;
   background-color: #181818;
