@@ -62,6 +62,7 @@
     font-size: var(--font-pdp-fold2-claim-size);
     line-height: var(--font-pdp-fold2-claim-line-height);
     font-weight: var(--font-home-values-title-weight);
+    letter-spacing: 0;
 }
 
 .custom-home_values-title--mobile {

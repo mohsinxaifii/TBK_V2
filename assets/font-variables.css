@@ -364,10 +364,12 @@
    --font-pdp-fold2-claim-line-height-mobile: 24px;
    --font-pdp-fold2-claim-letter-spacing-mobile: 0.64px;
 
-   /* custom-home-values: same claims layout as pdp_fold_2, but the labels
-     are Cormorant Garamond SemiBold 16/20 (Figma 2887:3838). */
-   --font-family-home-values-title: 'Cormorant Garamond', serif;
-   --font-home-values-title-weight: var(--font-weight-semibold);
+   /* custom-home-values: same claims layout and type as pdp_fold_2 --
+     labels in Helvetica Neue Regular 16/20 (Figma 3508:5792). The homepage
+     frame 2887:3838 drew them in Cormorant Garamond; the user confirmed
+     Helvetica is correct for every claims section. */
+   --font-family-home-values-title: var(--font-family-body);
+   --font-home-values-title-weight: var(--font-weight-regular);
 
    /* custom_pdp_faqs: FAQ accordion */
    --font-pdp-faqs-summary-weight-mobile: var(--font-weight-light);
