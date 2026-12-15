@@ -54,7 +54,7 @@
   margin: 0;
   width: 100%;
   text-align: center;
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-claims);
   font-size: var(--font-pdp-fold2-claim-size);
   line-height: var(--font-pdp-fold2-claim-line-height);
   letter-spacing: 0;

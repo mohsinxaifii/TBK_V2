@@ -363,12 +363,15 @@
    --font-pdp-fold2-claim-size-mobile: 16px;
    --font-pdp-fold2-claim-line-height-mobile: 24px;
    --font-pdp-fold2-claim-letter-spacing-mobile: 0.64px;
+   /* Unhinted copy of Helvetica Neue Roman (see theme.liquid) so the labels
+     are not rendered near-Medium on Windows. */
+   --font-family-claims: 'Helvetica Neue Text', var(--font-family-body);
 
    /* custom-home-values: same claims layout and type as pdp_fold_2 --
      labels in Helvetica Neue Regular 16/20 (Figma 3508:5792). The homepage
      frame 2887:3838 drew them in Cormorant Garamond; the user confirmed
      Helvetica is correct for every claims section. */
-   --font-family-home-values-title: var(--font-family-body);
+   --font-family-home-values-title: var(--font-family-claims);
    --font-home-values-title-weight: var(--font-weight-regular);
 
    /* custom_pdp_faqs: FAQ accordion */
