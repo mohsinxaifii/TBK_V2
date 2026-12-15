@@ -367,6 +367,19 @@
      are not rendered near-Medium on Windows. */
    --font-family-claims: 'Helvetica Neue Text', var(--font-family-body);
 
+   /* pdp-craft-video: "The Craft Behind The Crunch" (Figma 3902:4588 /
+     3949:4538). Overline Proxima Nova Bold 16/32 at 40% (10/16 on mobile);
+     heading Baskerville Regular 56/74 at 4% (32/48 on mobile). Desktop sizes
+     are the caps of a fluid clamp in pdp-craft-video.css. */
+   --font-pdp-craft-eyebrow-size: 16px;
+   --font-pdp-craft-eyebrow-size-mobile: 10px;
+   --font-pdp-craft-eyebrow-line-height-mobile: 16px;
+   --font-pdp-craft-eyebrow-letter-spacing-mobile: 4px;
+   --font-pdp-craft-heading-size: 56px;
+   --font-pdp-craft-heading-size-mobile: 32px;
+   --font-pdp-craft-heading-line-height-mobile: 48px;
+   --font-pdp-craft-heading-letter-spacing-mobile: 1.28px;
+
    /* custom-home-values: same claims layout and type as pdp_fold_2 --
      labels in Helvetica Neue Regular 16/20 (Figma 3508:5792). The homepage
      frame 2887:3838 drew them in Cormorant Garamond; the user confirmed

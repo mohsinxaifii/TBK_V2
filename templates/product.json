@@ -105,6 +105,18 @@
         "padding_bottom": 0
       }
     },
+    "pdp_craft_video": {
+      "type": "pdp-craft-video",
+      "name": "PDP craft video",
+      "settings": {
+        "eyebrow": "Why are we different",
+        "heading": "The Craft Behind \nThe Crunch",
+        "image": "shopify://shop_images/tbk-pdp-craft-collage.webp",
+        "image_mobile": "shopify://shop_images/tbk-pdp-craft-collage-mobile.webp",
+        "circle_color": "#59060b",
+        "video": "shopify://files/videos/TBK KARIGAR AD 9-16 FOR WEBSITE.mp4"
+      }
+    },
     "pdp_fold_2_NqQJ3V": {
       "type": "pdp_fold_2",
       "blocks": {
@@ -289,6 +301,7 @@
   "order": [
     "bullets_scroller_qaQmhr",
     "main",
+    "pdp_craft_video",
     "pdp_fold_2_NqQJ3V",
     "custom_audio_player_9bp7pg",
     "related-products",

@@ -1,0 +1,164 @@
+/* PDP "The Craft Behind The Crunch" -- Figma 3902:4588 (desktop 1440x900,
+   two 720x900 halves) and 3949:4538 (mobile 402 wide: video 402x571, copy
+   panel 402x484). Art positions are Figma px converted to % of their box. */
+.pdp-craft {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 1440 / 900;
+  background-color: #fffdee;
+  color: #181818;
+  overflow: hidden;
+}
+
+.pdp-craft__panel {
+  position: relative;
+  z-index: 1; /* the large circle runs over the video */
+  min-width: 0;
+  background-color: #fffdee;
+}
+
+.pdp-craft__text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(32px, 5.556vw, 80px);
+}
+
+.pdp-craft__eyebrow {
+  margin: 0;
+  font-family: var(--font-family-label);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(12px, 1.111vw, var(--font-pdp-craft-eyebrow-size));
+  line-height: 2;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.pdp-craft__heading {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-regular);
+  font-size: clamp(28px, 3.889vw, var(--font-pdp-craft-heading-size));
+  line-height: calc(74 / 56);
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+}
+
+/* Desktop: the art box is the whole 720x900 half. */
+.pdp-craft__art {
+  position: absolute;
+  inset: 0;
+}
+
+.pdp-craft__circle {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--pdp-craft-circle, #59060b);
+}
+
+.pdp-craft__circle--a {
+  left: calc(318 / 720 * 100%);
+  top: calc(236 / 900 * 100%);
+  width: calc(527 / 720 * 100%);
+}
+
+.pdp-craft__circle--b {
+  left: calc(57 / 720 * 100%);
+  top: calc(595 / 900 * 100%);
+  width: calc(248 / 720 * 100%);
+}
+
+.pdp-craft__collage {
+  position: absolute;
+  left: calc(121 / 720 * 100%);
+  bottom: 0;
+  display: block;
+  width: calc(599 / 720 * 100%);
+}
+
+.pdp-craft__collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pdp-craft__media {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #181818;
+}
+
+.pdp-craft__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media screen and (max-width: 749px) {
+  .pdp-craft {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+  }
+
+  .pdp-craft__media {
+    order: -1;
+    aspect-ratio: 402 / 571;
+  }
+
+  .pdp-craft__text {
+    gap: 8px;
+    padding: 40px 24px 0;
+  }
+
+  .pdp-craft__eyebrow {
+    font-size: var(--font-pdp-craft-eyebrow-size-mobile);
+    line-height: var(--font-pdp-craft-eyebrow-line-height-mobile);
+    letter-spacing: var(--font-pdp-craft-eyebrow-letter-spacing-mobile);
+  }
+
+  .pdp-craft__heading {
+    font-size: var(--font-pdp-craft-heading-size-mobile);
+    line-height: var(--font-pdp-craft-heading-line-height-mobile);
+    letter-spacing: var(--font-pdp-craft-heading-letter-spacing-mobile);
+    text-align: center;
+  }
+
+  /* Mobile: the art box is the part of the 402x484 panel below the copy
+     (y 160-484), clipped like the Figma frame. */
+  .pdp-craft__art {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 402 / 324;
+    overflow: hidden;
+  }
+
+  .pdp-craft__circle--a {
+    left: calc(10 / 402 * 100%);
+    top: calc(15 / 324 * 100%);
+    width: calc(191 / 402 * 100%);
+  }
+
+  .pdp-craft__circle--b {
+    left: calc(209 / 402 * 100%);
+    top: calc(159 / 324 * 100%);
+    width: calc(183 / 402 * 100%);
+  }
+
+  .pdp-craft__collage {
+    left: 50%;
+    top: 0;
+    bottom: auto;
+    width: calc(322 / 402 * 100%);
+    transform: translateX(-50%);
+  }
+}

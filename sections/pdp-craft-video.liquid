@@ -1,0 +1,130 @@
+{{ 'pdp-craft-video.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  "The Craft Behind The Crunch" -- Figma 3902:4588 (desktop, 1440x900:
+  copy + collage on the left half, video on the right half) and 3949:4538
+  (mobile: video first, then the copy panel).
+
+  The video fills its half edge to edge and is cropped top/bottom (cover),
+  centred. The red circles and the collage are positioned in % of the art box
+  so they keep the Figma composition at every width; on desktop the large
+  circle runs past the copy panel into the video, as drawn.
+{%- endcomment -%}
+{%- liquid
+  assign video = section.settings.video
+  assign video_source = video.sources | where: 'format', 'mp4' | sort: 'width' | last
+  assign image = section.settings.image
+  assign image_mobile = section.settings.image_mobile | default: image
+-%}
+
+<section
+  class="pdp-craft"
+  style="--pdp-craft-circle: {{ section.settings.circle_color }};"
+>
+  <div class="pdp-craft__panel">
+    <div class="pdp-craft__text">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="pdp-craft__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-craft__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-craft__art" aria-hidden="{% if image == blank %}true{% else %}false{% endif %}">
+      <span class="pdp-craft__circle pdp-craft__circle--a"></span>
+      <span class="pdp-craft__circle pdp-craft__circle--b"></span>
+      {%- if image != blank -%}
+        <picture class="pdp-craft__collage">
+          <source
+            media="(max-width: 749px)"
+            srcset="
+              {{ image_mobile | image_url: width: 400 }} 400w,
+              {{ image_mobile | image_url: width: 644 }} 644w
+            "
+            sizes="80vw"
+          >
+          <img
+            src="{{ image | image_url: width: 738 }}"
+            srcset="
+              {{ image | image_url: width: 450 }} 450w,
+              {{ image | image_url: width: 600 }} 600w,
+              {{ image | image_url: width: 738 }} 738w
+            "
+            sizes="(min-width: 750px) 42vw, 80vw"
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            alt="{{ image.alt | escape }}"
+            loading="lazy"
+          >
+        </picture>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="pdp-craft__media">
+    {%- if video_source -%}
+      <video
+        class="pdp-craft__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        {% if video.preview_image %}poster="{{ video.preview_image | image_url: width: 1080 }}"{% endif %}
+      >
+        <source src="{{ video_source.url }}" type="{{ video_source.mime_type }}">
+      </video>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP craft video",
+  "class": "section-pdp-craft",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Overline",
+      "default": "Why are we different"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Line breaks are kept.",
+      "default": "The Craft Behind \nThe Crunch"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Collage (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Collage (mobile)",
+      "info": "Optional. Falls back to the desktop collage."
+    },
+    {
+      "type": "color",
+      "id": "circle_color",
+      "label": "Circle colour",
+      "default": "#59060B"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Fills its half edge to edge, centred; cropped top and bottom to the section height."
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP craft video"
+    }
+  ]
+}
+{% endschema %}
