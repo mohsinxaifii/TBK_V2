@@ -2,8 +2,8 @@
     position: relative;
 }
 
-/* Color theme matches .custom-audio-player-transcript-arrow: maroon
-   outline/text at rest, solid maroon fill once active. */
+/* Solid maroon fill with a cream icon while muted (the resting state);
+   maroon outline/icon once unmuted. */
 .custom-banner-mute-toggle {
     position: absolute;
     z-index: 3;
@@ -16,27 +16,27 @@
     height: 44px;
     border-radius: 50%;
     border: 1.5px solid #570f13;
-    background: transparent;
-    color: #570f13;
+    background: #570f13;
+    color: #FFFDEE;
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     transform-origin: center;
 }
 
 .custom-banner-mute-toggle.is-unmuted {
-    background: #570f13;
+    background: transparent;
     border-color: #570f13;
-    color: #FFFDEE;
+    color: #570f13;
 }
 
-/* Hover only where it's real: iOS keeps :hover on the last thing tapped, so
-   the button stayed filled -- the "unmuted" look -- after tapping it back to
-   muted, and read as not having responded. */
+/* Hover takes the outline look. Only where hover is real: iOS keeps :hover on
+   the last thing tapped, so the button would stay outlined -- the "unmuted"
+   look -- after tapping it back to muted, and read as not having responded. */
 @media (hover: hover) and (pointer: fine) {
     .custom-banner-mute-toggle:hover {
-        background: #570f13;
+        background: transparent;
         border-color: #570f13;
-        color: #FFFDEE;
+        color: #570f13;
     }
 }
 
