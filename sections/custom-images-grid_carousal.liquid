@@ -54,6 +54,9 @@
         {% endif %}
       {% endif %}
       {{ block.shopify_attributes }}
+      {%- if image == blank and block.settings.zoom > 100 %}
+        style="--video-zoom: {{ block.settings.zoom | divided_by: 100.0 }};"
+      {%- endif %}
     >
       {%- if image != blank -%}
         <img
@@ -128,6 +131,17 @@
           "id": "desktop_video",
           "label": "Video",
           "info": "Used on both desktop and mobile. Cropped from the top and bottom to match the height of the images in this section."
+        },
+        {
+          "type": "range",
+          "id": "zoom",
+          "label": "Zoom",
+          "info": "Enlarge the video inside its card, e.g. to crop away black bars baked into the clip.",
+          "min": 100,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "default": 100
         },
         {
           "type": "url",

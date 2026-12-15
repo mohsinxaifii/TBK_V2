@@ -14,35 +14,36 @@
     "custom_images_grid_carousal_social": {
       "type": "custom-images-grid_carousal",
       "blocks": {
-        "video_UAzAJn": {
-          "type": "video",
+        "image_ig_some_flavours": {
+          "type": "image",
           "settings": {
-            "desktop_video": "shopify://files/videos/Some things are made.Some things are inherited.Passed through hands, homes and generations,until (1).mp4",
-            "link": "https://www.instagram.com/p/DdjVIg1zu-s/",
+            "desktop_image": "shopify://shop_images/tbk-ig-some-flavours.jpg",
+            "link": "https://www.instagram.com/p/Dg7kxSEk1df/",
             "open_in_new_tab": true
           }
         },
-        "video_46y797": {
+        "video_ig_every_flavour": {
           "type": "video",
           "settings": {
-            "desktop_video": "shopify://files/videos/The love has found its way to us.Soon, we find our way to you.The Bikaneri KitchenComing soon..mp4",
-            "link": "https://www.instagram.com/p/DdeN-fZztwK/",
+            "desktop_video": "shopify://files/videos/tbk-ig-every-flavour.mp4",
+            "zoom": 125,
+            "link": "https://www.instagram.com/p/Dgz6dr1Tonc/",
             "open_in_new_tab": true
           }
         },
-        "video_iaakBg": {
+        "video_ig_family_moments": {
           "type": "video",
           "settings": {
-            "desktop_video": "shopify://files/videos/We often imagine the desert as a place the world passed by.History tells us otherwise.People cam.mp4",
-            "link": "https://www.instagram.com/p/DdTGNSdTfs8/",
+            "desktop_video": "shopify://files/videos/tbk-ig-family-moments.mp4",
+            "link": "https://www.instagram.com/p/DgwlNBozKPN/",
             "open_in_new_tab": true
           }
         }
       },
       "block_order": [
-        "video_UAzAJn",
-        "video_46y797",
-        "video_iaakBg"
+        "image_ig_some_flavours",
+        "video_ig_every_flavour",
+        "video_ig_family_moments"
       ],
       "settings": {
         "images_per_view": 3

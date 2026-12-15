@@ -52,6 +52,8 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+    /* Per-block "Zoom" setting; the card's overflow:hidden crops the rest. */
+    scale: var(--video-zoom, 1);
 }
 
 /* ---- Video-only sections (the footer's social strip) ------------------- *
