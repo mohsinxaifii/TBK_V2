@@ -16,10 +16,37 @@
   # Either one alone still renders; the <img> takes whichever exists so a page
   # that only set the mobile banner doesn't come out empty.
   assign banner_image = desktop_banner | default: mobile_banner
+
+  # Optional section-level videos override the page's top_video metafield, so
+  # a template can carry its own hero film (desktop + mobile cut) without
+  # touching page data shared with other themes.
+  assign setting_video = section.settings.video
+  assign setting_video_mobile = section.settings.video_mobile
 -%}
 
 <div class="page-top-banner-container">
-  {%- if section.settings.media_type == 'video' -%}
+  {%- if section.settings.media_type == 'video' and setting_video != blank -%}
+    {%- comment -%}
+      Largest MP4 rendition, as for the metafield video: video_tag only
+      offers the 480p file, which is soft at full bleed. With a mobile cut,
+      neither autoplays from markup; page-top_banner.js plays the one that
+      matches the viewport so the hidden cut never downloads.
+    {%- endcomment -%}
+    {%- assign desktop_source = setting_video.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
+    {%- if setting_video_mobile != blank -%}
+      {%- assign mobile_source = setting_video_mobile.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
+      <video class="page-top-banner-video page-top-banner-video--desktop" muted loop playsinline preload="metadata" poster="{{ setting_video.preview_image | image_url: width: 1920 }}">
+        <source src="{{ desktop_source.url }}" type="{{ desktop_source.mime_type }}">
+      </video>
+      <video class="page-top-banner-video page-top-banner-video--mobile" muted loop playsinline preload="metadata" poster="{{ setting_video_mobile.preview_image | image_url: width: 900 }}">
+        <source src="{{ mobile_source.url }}" type="{{ mobile_source.mime_type }}">
+      </video>
+    {%- else -%}
+      <video class="page-top-banner-video" autoplay muted loop playsinline preload="auto" poster="{{ setting_video.preview_image | image_url: width: 1920 }}">
+        <source src="{{ desktop_source.url }}" type="{{ desktop_source.mime_type }}">
+      </video>
+    {%- endif -%}
+  {%- elsif section.settings.media_type == 'video' -%}
     {%- if top_video_source -%}
       <video autoplay muted loop playsinline preload="auto">
         <source src="{{ top_video_source.url }}" type="{{ top_video_source.mime_type }}">
@@ -86,6 +113,18 @@
         }
       ],
       "default": "image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (overrides the page's Top Video)",
+      "info": "Used when Media type is Video. Leave empty to use the page metafield."
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Mobile video",
+      "info": "Optional. Plays at 768px and below instead of the video above."
     }
   ],
   "presets": [

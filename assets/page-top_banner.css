@@ -17,6 +17,20 @@
     object-fit: cover;
 }
 
+.page-top-banner-video--mobile {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .page-top-banner-video--desktop {
+        display: none;
+    }
+
+    .page-top-banner-video--mobile {
+        display: block;
+    }
+}
+
 /* <picture> is an inline box by default, which would leave a stray line box
    behind the banner — it takes the fill so the <img> can be a plain block. */
 .page-top-banner-picture {

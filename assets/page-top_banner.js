@@ -1,3 +1,27 @@
+// Desktop/mobile hero video pair: play only the cut that matches the
+// viewport (same breakpoint as the CSS), pause the other.
+(() => {
+  const mq = window.matchMedia('(max-width: 768px)');
+  const sync = () => {
+    document.querySelectorAll('.page-top-banner-container').forEach((banner) => {
+      const desktop = banner.querySelector('.page-top-banner-video--desktop');
+      const mobile = banner.querySelector('.page-top-banner-video--mobile');
+      if (!desktop || !mobile) return;
+      const [on, off] = mq.matches ? [mobile, desktop] : [desktop, mobile];
+      off.pause();
+      on.muted = true;
+      const p = on.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', sync);
+  } else {
+    sync();
+  }
+  mq.addEventListener('change', sync);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   const banners = document.querySelectorAll('.page-top-banner-container');
   if (!banners.length) return;
