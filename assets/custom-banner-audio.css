@@ -2,8 +2,8 @@
     position: relative;
 }
 
-/* Solid maroon fill with a cream icon while muted (the resting state);
-   maroon outline/icon once unmuted. */
+/* Solid maroon fill with a cream icon in both states -- only the icon
+   (muted / unmuted) changes. */
 .custom-banner-mute-toggle {
     position: absolute;
     z-index: 3;
@@ -21,23 +21,6 @@
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     transform-origin: center;
-}
-
-.custom-banner-mute-toggle.is-unmuted {
-    background: transparent;
-    border-color: #570f13;
-    color: #570f13;
-}
-
-/* Hover takes the outline look. Only where hover is real: iOS keeps :hover on
-   the last thing tapped, so the button would stay outlined -- the "unmuted"
-   look -- after tapping it back to muted, and read as not having responded. */
-@media (hover: hover) and (pointer: fine) {
-    .custom-banner-mute-toggle:hover {
-        background: transparent;
-        border-color: #570f13;
-        color: #570f13;
-    }
 }
 
 /* Invisible hit area past the visible circle: 36px on mobile is under the
