@@ -33,9 +33,18 @@
       matches the viewport so the hidden cut never downloads.
     {%- endcomment -%}
     {%- assign desktop_source = setting_video.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
+    {%- comment -%}
+      Shopify caps renditions (the founder film tops out at 1080x480), which
+      is soft at full bleed. The uploaded original (same id under
+      /videos/c/o/v/) is listed first; if it ever fails to load the browser
+      moves on to the rendition source after it.
+    {%- endcomment -%}
+    {%- assign desktop_video_id = desktop_source.url | split: '/' | last | split: '.' | first -%}
+    {%- assign desktop_original_url = 'https://cdn.shopify.com/videos/c/o/v/' | append: desktop_video_id | append: '.mp4' -%}
     {%- if setting_video_mobile != blank -%}
       {%- assign mobile_source = setting_video_mobile.sources | where: 'format', 'mp4' | sort: 'width' | last -%}
       <video class="page-top-banner-video page-top-banner-video--desktop" muted loop playsinline preload="metadata" poster="{{ setting_video.preview_image | image_url: width: 1920 }}">
+        <source src="{{ desktop_original_url }}" type="video/mp4">
         <source src="{{ desktop_source.url }}" type="{{ desktop_source.mime_type }}">
       </video>
       <video class="page-top-banner-video page-top-banner-video--mobile" muted loop playsinline preload="metadata" poster="{{ setting_video_mobile.preview_image | image_url: width: 900 }}">
@@ -43,6 +52,7 @@
       </video>
     {%- else -%}
       <video class="page-top-banner-video" autoplay muted loop playsinline preload="auto" poster="{{ setting_video.preview_image | image_url: width: 1920 }}">
+        <source src="{{ desktop_original_url }}" type="video/mp4">
         <source src="{{ desktop_source.url }}" type="{{ desktop_source.mime_type }}">
       </video>
     {%- endif -%}
