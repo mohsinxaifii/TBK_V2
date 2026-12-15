@@ -138,7 +138,39 @@ const trackMouse = () => {
   });
 };
 
-const attachVideoSound = ({ root, container, muteButton, videos }) => {
+// A 25ms silent WAV. Playing it unmuted is how we ask the browser whether this
+// page may start sound on its own yet: the autoplay policy is per document, so
+// the answer holds for the film too. navigator.getAutoplayPolicy (Firefox)
+// answers directly where it exists.
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRuwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YcgAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+
+const canPlayWithSound = () => {
+  if (navigator.userActivation && navigator.userActivation.hasBeenActive) return Promise.resolve(true);
+  if (typeof navigator.getAutoplayPolicy === 'function') {
+    try {
+      return Promise.resolve(navigator.getAutoplayPolicy('mediaelement') === 'allowed');
+    } catch (error) {
+      // Fall through to the probe.
+    }
+  }
+  try {
+    const probe = new Audio(SILENT_WAV);
+    const attempt = probe.play();
+    if (!attempt || typeof attempt.then !== 'function') return Promise.resolve(!probe.paused);
+    return attempt.then(
+      () => {
+        probe.pause();
+        return true;
+      },
+      () => false
+    );
+  } catch (error) {
+    return Promise.resolve(false);
+  }
+};
+
+const attachVideoSound = ({ root, container, muteButton, videos, startUnmuted = false }) => {
   if (!root || !container || !muteButton || !videos || !videos.length) return;
   trackMouse();
 
@@ -246,7 +278,13 @@ const attachVideoSound = ({ root, container, muteButton, videos }) => {
     });
   };
 
+  // Set by startWithSound() below while it waits for a gesture to turn the
+  // sound on; any deliberate toggle by the visitor cancels that.
+  let soundGestureArmed = false;
+  let rootInView = true;
+
   muteButton.addEventListener('click', () => {
+    soundGestureArmed = false;
     bumpMuteButton();
     setMuted(!isMuted);
     if (!isMuted) playVisible();
@@ -290,7 +328,9 @@ const attachVideoSound = ({ root, container, muteButton, videos }) => {
   // gliding with the cursor through that instead.
   const CURSOR_CLOSE_DELAY = 180;
 
-  if (cursorTag && cursorTagFlip && fx && supportsFinePointer) {
+  const cursorTagEnabled = !!(cursorTag && cursorTagFlip && fx && supportsFinePointer);
+
+  if (cursorTagEnabled) {
     // Moved to a direct child of <body> rather than left in place (unlike
     // custom-audio-player-cursor-tag, which stays put): site-animations.js
     // runs a "cinematic open" intro on .custom-banner-container itself
@@ -431,6 +471,7 @@ const attachVideoSound = ({ root, container, muteButton, videos }) => {
 
     container.addEventListener('click', (event) => {
       if (event.target.closest(CURSOR_EXCLUDED_SELECTOR)) return;
+      soundGestureArmed = false;
       bumpMuteButton();
       setMuted(!isMuted);
       if (!isMuted) playVisible();
@@ -448,6 +489,7 @@ const attachVideoSound = ({ root, container, muteButton, videos }) => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          rootInView = entry.isIntersecting;
           if (entry.isIntersecting) return;
           setMuted(true);
         });
@@ -456,6 +498,68 @@ const attachVideoSound = ({ root, container, muteButton, videos }) => {
     );
     observer.observe(root);
   }
+
+  // --- Start with sound (opt-in per section) --------------------------------
+  // Browsers only let a page start sound on its own once the visitor has
+  // interacted with the site (Chrome also allows it on sites people visit a
+  // lot; iOS never does). So: turn the sound on straight away where that is
+  // allowed, otherwise keep the film playing muted and turn the sound on at
+  // the visitor's first tap, click or key press while the film is on screen.
+  if (!startUnmuted) return;
+
+  const visibleVideo = () => videos.find((video) => video.getClientRects().length);
+
+  const unmuteNow = () => {
+    setMuted(false);
+    playVisible();
+    // Belt and braces: if the browser still refused (it pauses the video
+    // rather than throwing), go back to muted playback and wait for a gesture.
+    setTimeout(() => {
+      const active = visibleVideo();
+      if (isMuted || !active || !active.paused || !rootInView || document.hidden) return;
+      videos.forEach((video) => {
+        video.muted = true;
+      });
+      root.dispatchEvent(new CustomEvent('custom-banner:force-muted'));
+      const retry = active.play();
+      if (retry && typeof retry.catch === 'function') retry.catch(() => {});
+      armSoundGesture();
+    }, 400);
+  };
+
+  // pointerdown counts as a gesture only for a mouse; a touch is confirmed on
+  // pointerup/touchend, and a scroll swipe never is -- userActivation.isActive
+  // tells them apart where it exists.
+  const GESTURE_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
+
+  const onSoundGesture = (event) => {
+    if (!soundGestureArmed) return disarmSoundGesture();
+    if (navigator.userActivation && !navigator.userActivation.isActive) return;
+    if (!rootInView || document.hidden) return;
+    disarmSoundGesture();
+    // The mute button, and the film itself where the cursor tag runs, already
+    // toggle the sound on their own click.
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && (target.closest('.custom-banner-mute-toggle') || (cursorTagEnabled && container.contains(target)))) return;
+    if (isMuted) unmuteNow();
+  };
+
+  const disarmSoundGesture = () => {
+    soundGestureArmed = false;
+    GESTURE_EVENTS.forEach((type) => document.removeEventListener(type, onSoundGesture, true));
+  };
+
+  const armSoundGesture = () => {
+    if (soundGestureArmed) return;
+    soundGestureArmed = true;
+    GESTURE_EVENTS.forEach((type) => document.addEventListener(type, onSoundGesture, true));
+  };
+
+  canPlayWithSound().then((allowed) => {
+    if (!isMuted) return;
+    if (allowed && rootInView && !document.hidden) unmuteNow();
+    else armSoundGesture();
+  });
 };
 
 window.TBKVideoSound = { attach: attachVideoSound };
@@ -471,6 +575,7 @@ document.addEventListener('DOMContentLoaded', () => {
       container: pinSpace.querySelector('.custom-banner-container'),
       muteButton: pinSpace.querySelector('.custom-banner-mute-toggle'),
       videos: Array.from(pinSpace.querySelectorAll('.custom-banner_desktop-video, .custom-banner_mobile-video')),
+      startUnmuted: pinSpace.hasAttribute('data-start-unmuted'),
     });
   });
 });

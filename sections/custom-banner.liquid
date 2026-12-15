@@ -28,7 +28,7 @@
   data-custom-banner-pin is custom-banner-audio.js's root hook; the scroll pin
   it was originally named for is gone.
 {%- endcomment -%}
-<div class="custom-banner-pin-space" data-custom-banner-pin>
+<div class="custom-banner-pin-space" data-custom-banner-pin{% if section.settings.start_unmuted %} data-start-unmuted{% endif %}>
   {%- assign show_video_audio_controls = false -%}
   {%- if section.settings.media_type == 'video' -%}
     {%- if section.settings.banner_video != blank or section.settings.mobile_banner_video != blank -%}
@@ -237,6 +237,13 @@
         }
       ],
       "default": "image"
+    },
+    {
+      "type": "checkbox",
+      "id": "start_unmuted",
+      "label": "Start video with sound",
+      "info": "Browsers often block sound until the visitor interacts with the page. The film then plays muted and turns its sound on at the first tap, click or key press.",
+      "default": false
     },
     {
       "type": "header",

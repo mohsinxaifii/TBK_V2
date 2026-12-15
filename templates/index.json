@@ -13,6 +13,7 @@
       "type": "custom-banner",
       "name": "Custom Banner",
       "settings": {
+        "start_unmuted": true,
         "media_type": "video",
         "banner_image": "shopify://shop_images/Wireframe_-_4_1_b731baef-29b5-4baf-ba49-6ecb7f7b7d0a.jpg",
         "mobile_banner_image": "shopify://shop_images/Frame_5.jpg",
