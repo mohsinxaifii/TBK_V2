@@ -1,4 +1,8 @@
 {{ 'page-top_banner.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.media_type == 'video' and section.settings.video != blank -%}
+  {{ 'custom-banner-audio.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'custom-banner-audio.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 <script src="{{ 'page-top_banner.js' | asset_url }}" defer="defer"></script>
 
 {%- comment -%}
@@ -56,6 +60,7 @@
         <source src="{{ desktop_source.url }}" type="{{ desktop_source.mime_type }}">
       </video>
     {%- endif -%}
+    {%- render 'video-sound-toggle' -%}
   {%- elsif section.settings.media_type == 'video' -%}
     {%- if top_video_source -%}
       <video autoplay muted loop playsinline preload="auto">

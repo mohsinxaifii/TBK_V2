@@ -97,6 +97,7 @@
 }
 
 .pdp-craft__video {
+  cursor: pointer; /* clicking toggles sound, as on the home brand film */
   position: absolute;
   inset: 0;
   display: block;

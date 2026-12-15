@@ -20,7 +20,6 @@
       },
       { once: true }
     );
-    video.muted = true;
     video.src = src;
     video.play().catch(() => {});
   };
@@ -45,9 +44,28 @@
     videos.forEach((v) => io.observe(v));
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  // Same sound control as the home brand film (custom-banner-audio.js).
+  const attachSound = () => {
+    if (!window.TBKVideoSound) return;
+    document.querySelectorAll('.pdp-craft').forEach((section) => {
+      const media = section.querySelector('.pdp-craft__media');
+      if (!media) return;
+      window.TBKVideoSound.attach({
+        root: section,
+        container: media,
+        muteButton: media.querySelector('.custom-banner-mute-toggle'),
+        videos: Array.from(media.querySelectorAll('.pdp-craft__video')),
+      });
+    });
+  };
+
+  const ready = () => {
     init();
+    attachSound();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ready);
+  } else {
+    ready();
   }
 })();

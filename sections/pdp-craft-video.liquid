@@ -1,4 +1,6 @@
 {{ 'pdp-craft-video.css' | asset_url | stylesheet_tag }}
+{{ 'custom-banner-audio.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-banner-audio.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'pdp-craft-video.js' | asset_url }}" defer="defer"></script>
 
 {%- comment -%}
@@ -82,6 +84,7 @@
         data-src-mobile="{{ video_source.url }}"
         {% if video.preview_image %}poster="{{ video.preview_image | image_url: width: 1080 }}"{% endif %}
       ></video>
+      {%- render 'video-sound-toggle' -%}
     {%- endif -%}
   </div>
 </section>

@@ -14,10 +14,27 @@
       if (p && p.catch) p.catch(() => {});
     });
   };
+  // Same sound control as the home brand film (custom-banner-audio.js).
+  const attachSound = () => {
+    if (!window.TBKVideoSound) return;
+    document.querySelectorAll('.page-top-banner-container').forEach((banner) => {
+      const videos = Array.from(banner.querySelectorAll('.page-top-banner-video'));
+      window.TBKVideoSound.attach({
+        root: banner,
+        container: banner,
+        muteButton: banner.querySelector('.custom-banner-mute-toggle'),
+        videos,
+      });
+    });
+  };
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', sync);
+    document.addEventListener('DOMContentLoaded', () => {
+      sync();
+      attachSound();
+    });
   } else {
     sync();
+    attachSound();
   }
   mq.addEventListener('change', sync);
 })();

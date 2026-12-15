@@ -21,6 +21,16 @@
     display: none;
 }
 
+/* Clicking the film toggles sound, as on the home brand film. */
+.page-top-banner-video {
+    cursor: pointer;
+}
+
+/* Above the centred title overlay. */
+.page-top-banner-container .custom-banner-mute-toggle {
+    z-index: 3;
+}
+
 @media screen and (max-width: 768px) {
     .page-top-banner-video--desktop {
         display: none;
