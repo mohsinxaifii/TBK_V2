@@ -124,8 +124,18 @@
         transition: 'opacity 0.2s ease, transform 0.2s ease',
         pointerEvents: 'none',
       });
-      document.body.appendChild(toast);
     }
+    // A modal <dialog> (the add-on popup) sits in the top layer, above anything
+    // in body however high its z-index; show the toast inside the open one.
+    let host = document.body;
+    document.querySelectorAll('dialog[open]').forEach((dialog) => {
+      try {
+        if (dialog.matches(':modal')) host = dialog;
+      } catch (e) {
+        /* :modal unsupported: keep body */
+      }
+    });
+    if (toast.parentNode !== host) host.appendChild(toast);
     toast.textContent = text;
     requestAnimationFrame(() => {
       toast.style.opacity = '1';

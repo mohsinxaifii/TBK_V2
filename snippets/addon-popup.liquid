@@ -1,15 +1,23 @@
 {% comment %}
   Detail popups for the add-on products (Gathri, Jhola). Rendered once per page from
-  layout/theme.liquid; a card marked data-addon-popup="<handle>" (the PDP "Complete
-  Your Table" rail and the cart drawer rail) opens the matching dialog when clicked
-  anywhere except its own add button. See assets/addon-popup.js.
+  layout/theme.liquid. Opened by assets/addon-popup.js from:
+  - a card marked data-addon-popup="<handle>" (the PDP "Complete Your Table" rail and
+    the cart drawer rail), clicked anywhere except its own controls
+  - an element marked data-addon-popup-choose="<handle>" (the rail's + Add for an
+    add-on that needs a colour, and the homepage Jhola / Gathri sections' CTA and
+    photo), optionally carrying a quantity via data-addon-popup-qty-input="<input id>"
 
   Figma: Gathri 3866:6648 (desktop) / 3866:6516 (mobile),
          Jhola 3866:6734 (desktop) / 3866:6820 (mobile).
+  25 Dec update (Design Dimensions, TBK_*_popup_*.pdf): a swipeable photo gallery with
+  dots instead of one photo, and for Jhola two colours, Green and Red, each with its
+  own photo set. The chosen colour is sent as the line item property "Colour", so it
+  shows in the cart and on the order without needing product variants.
 
-  The photo is a theme asset (addon-popup-<handle>.webp, the 4:5 crop from Figma),
-  falling back to the product's featured image. Copy comes from the product
-  description, and the price from its first available variant.
+  Content per add-on lives in the `case` below. Photos are files in Settings > Files,
+  looked up by name (tbk-jhola-red-1.png ...); a missing file is skipped, and an
+  add-on with no gallery photos falls back to the theme asset addon-popup-<handle>.webp.
+  The price comes from the product's first available variant.
 
   Usage:
   {% render 'addon-popup' %}
@@ -29,6 +37,60 @@
     endif
     assign popup_variant = popup_product.selected_or_first_available_variant
     assign popup_asset = 'addon-popup-' | append: popup_handle | append: '.webp'
+
+    comment
+      popup_colours: one entry per colour, 'Name|#swatch|file-prefix'; the first photo
+      of a colour is <file-prefix>1.png. popup_photos: file prefix for an add-on with
+      one photo set. popup_photo_count: photos per set.
+    endcomment
+    assign popup_desc = popup_product.description
+    assign popup_colours = blank
+    assign popup_default_colour = blank
+    assign popup_photos = blank
+    assign popup_photo_count = 0
+
+    case popup_handle
+      when 'jhola'
+        capture popup_desc
+          echo '<p>In Rajasthan, a celebration begins when the kanaath goes up. Before the shehnai, before the first guest, walls of printed cloth rise around an open courtyard, and an ordinary evening becomes a wedding. Generations have been married within them, fed within them, and danced within them until morning. Our Jhola carries that same print. Arches in bloom, bands of chevron and diamond, the reds and marigolds of a baraat at the door. Made for bazaar mornings, for gifting, for days with no occasion at all. The wedding ends and the kanaath comes down. This piece of it goes home with you.</p>'
+        endcapture
+        assign popup_colours = 'Green|#006226|tbk-jhola-green-,Red|#f61d1a|tbk-jhola-red-' | split: ','
+        assign popup_default_colour = 'Red'
+        assign popup_photo_count = 6
+      when 'gathri'
+        capture popup_desc
+          echo '<p>Every Gathri begins with a knot, and every knot with someone thinking of you. Four corners of cloth, drawn together over fresh bhujia, the way gifts were wrapped in Bikaner’s homes long before ribbon and paper. Untie it slowly. The waiting is part of the gift.</p>'
+        endcapture
+        assign popup_photos = 'tbk-gathri-'
+        assign popup_photo_count = 4
+    endcase
+
+    comment
+      Galleries to render: one per colour, or the single set. Each entry is
+      'Colour name|file-prefix' (colour name empty for the single set).
+    endcomment
+    assign popup_galleries = ''
+    if popup_colours != blank
+      for colour in popup_colours
+        assign colour_parts = colour | split: '|'
+        assign popup_galleries = popup_galleries | append: colour_parts[0] | append: '|' | append: colour_parts[2] | append: ','
+      endfor
+    elsif popup_photos != blank
+      assign popup_galleries = '|' | append: popup_photos | append: ','
+    endif
+    assign popup_galleries = popup_galleries | split: ','
+
+    comment
+      Only use galleries when at least one of their files exists.
+    endcomment
+    assign popup_has_gallery = false
+    for gallery in popup_galleries
+      assign gallery_parts = gallery | split: '|'
+      assign first_photo = gallery_parts.last | append: '1.png'
+      if images[first_photo] != blank
+        assign popup_has_gallery = true
+      endif
+    endfor
   -%}
   {%- unless popup_assets_loaded -%}
     {%- assign popup_assets_loaded = true -%}
@@ -50,32 +112,128 @@
       </button>
 
       <div class="addon-popup__media">
-        {%- case popup_handle -%}
-          {%- when 'gathri', 'jhola' -%}
-            <img
-              src="{{ popup_asset | asset_url }}"
-              alt="{{ popup_product.title | escape }}"
-              width="1024"
-              height="1280"
-              loading="lazy"
+        {%- if popup_has_gallery -%}
+          {%- for gallery in popup_galleries -%}
+            {%- liquid
+              assign gallery_parts = gallery | split: '|'
+              assign gallery_colour = gallery_parts.first
+              assign gallery_prefix = gallery_parts.last
+              assign gallery_label = popup_product.title
+              if gallery_colour != blank
+                assign gallery_label = popup_product.title | append: ', ' | append: gallery_colour
+              endif
+              assign gallery_hidden = false
+              if popup_default_colour != blank and gallery_colour != popup_default_colour
+                assign gallery_hidden = true
+              endif
+              assign gallery_total = 0
+              for i in (1..popup_photo_count)
+                assign photo_name = gallery_prefix | append: i | append: '.png'
+                if images[photo_name] != blank
+                  assign gallery_total = gallery_total | plus: 1
+                endif
+              endfor
+            -%}
+            <div
+              class="addon-popup__gallery"
+              data-addon-popup-gallery
+              data-colour="{{ gallery_colour | escape }}"
+              {% if gallery_hidden %}hidden{% endif %}
             >
-          {%- else -%}
-            {%- if popup_product.featured_media -%}
-              {{
-                popup_product.featured_media
-                | image_url: width: 1024
-                | image_tag: loading: 'lazy', alt: popup_product.title, widths: '400, 700, 1024', sizes: '(max-width: 749px) 90vw, 512px'
-              }}
-            {%- endif -%}
-        {%- endcase -%}
+              <div
+                class="addon-popup__track"
+                data-addon-popup-track
+                tabindex="0"
+                role="group"
+                aria-roledescription="carousel"
+                aria-label="{{ gallery_label | escape }} photos"
+              >
+                {%- assign photo_index = 0 -%}
+                {%- for i in (1..popup_photo_count) -%}
+                  {%- assign photo_name = gallery_prefix | append: i | append: '.png' -%}
+                  {%- assign photo = images[photo_name] -%}
+                  {%- if photo != blank -%}
+                    {%- assign photo_index = photo_index | plus: 1 -%}
+                    <div
+                      class="addon-popup__slide"
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-label="{{ photo_index }} of {{ gallery_total }}"
+                    >
+                      {{
+                        photo
+                        | image_url: width: 1024
+                        | image_tag:
+                          loading: 'lazy',
+                          alt: gallery_label,
+                          widths: '400, 600, 800, 1024',
+                          sizes: '(max-width: 749px) calc(100vw - 72px), 512px'
+                      }}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- if gallery_total > 1 -%}
+                <div class="addon-popup__dots">
+                  {%- for i in (1..gallery_total) -%}
+                    <button
+                      type="button"
+                      class="addon-popup__dot{% if forloop.first %} is-active{% endif %}"
+                      data-addon-popup-dot="{{ forloop.index0 }}"
+                      aria-label="Show photo {{ i }} of {{ gallery_total }}"
+                      {% if forloop.first %}aria-current="true"{% endif %}
+                    ></button>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- case popup_handle -%}
+            {%- when 'gathri', 'jhola' -%}
+              <img
+                src="{{ popup_asset | asset_url }}"
+                alt="{{ popup_product.title | escape }}"
+                width="1024"
+                height="1280"
+                loading="lazy"
+              >
+            {%- else -%}
+              {%- if popup_product.featured_media -%}
+                {{
+                  popup_product.featured_media
+                  | image_url: width: 1024
+                  | image_tag: loading: 'lazy', alt: popup_product.title, widths: '400, 700, 1024', sizes: '(max-width: 749px) 90vw, 512px'
+                }}
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endif -%}
       </div>
 
       <div class="addon-popup__info">
         <h2 class="addon-popup__title" id="AddonPopupTitle-{{ popup_handle }}">{{ popup_product.title | escape }}</h2>
 
-        {%- if popup_product.description != blank -%}
+        {%- if popup_colours != blank -%}
+          <div class="addon-popup__colours" role="radiogroup" aria-label="Colour">
+            {%- for colour in popup_colours -%}
+              {%- assign colour_parts = colour | split: '|' -%}
+              <button
+                type="button"
+                role="radio"
+                class="addon-popup__swatch"
+                style="--addon-swatch: {{ colour_parts[1] }};"
+                data-addon-popup-colour="{{ colour_parts[0] | escape }}"
+                aria-label="{{ colour_parts[0] | escape }}"
+                aria-checked="{% if colour_parts[0] == popup_default_colour %}true{% else %}false{% endif %}"
+              ></button>
+            {%- endfor -%}
+            <span class="addon-popup__colour-name" data-addon-popup-colour-name>{{ popup_default_colour }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if popup_desc != blank -%}
           <div class="addon-popup__desc">
-            <div class="addon-popup__desc-text" id="AddonPopupDesc-{{ popup_handle }}">{{ popup_product.description }}</div>
+            <div class="addon-popup__desc-text" id="AddonPopupDesc-{{ popup_handle }}">{{ popup_desc }}</div>
             <button
               type="button"
               class="addon-popup__more"
@@ -96,6 +254,11 @@
           <span class="addon-popup__tax">(Inclusive of all taxes.)</span>
         </p>
 
+        {%- comment -%}
+          The chosen colour, as the add button's line item properties (JSON).
+          Built in a capture: a "}" inside {{ }} would end the output tag early.
+        {%- endcomment -%}
+        {%- capture popup_properties -%}{"Colour":"{{ popup_default_colour }}"}{%- endcapture -%}
         <div class="addon-popup__buy">
           <p class="addon-popup__qty-label" id="AddonPopupQty-{{ popup_handle }}">Add Quantity</p>
           <div class="addon-popup__buy-row">
@@ -108,6 +271,9 @@
               class="addon-popup__add"
               data-variant-id="{{ popup_variant.id }}"
               data-quantity="1"
+              {% if popup_default_colour != blank %}
+                data-properties="{{ popup_properties | escape }}"
+              {% endif %}
               role="button"
               tabindex="0"
               aria-label="{{ 'products.product.add_to_cart' | t }}: {{ popup_product.title | escape }}"

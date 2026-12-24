@@ -221,6 +221,48 @@
         "images_per_view": 4
       }
     },
+    "custom_featured_product_jhola": {
+      "type": "custom-featured-product",
+      "name": "Custom Featured Product",
+      "settings": {
+        "reverse_layout": true,
+        "featured_product": "jhola",
+        "bg_left_color": "#570f13",
+        "bg_right_image": "shopify://shop_images/tbk-home-jhola.jpg",
+        "bg_right_image_mobile": "shopify://shop_images/tbk-home-jhola.jpg",
+        "featured-product-left-bg": "shopify://shop_images/Frame_1321319393_3.jpg",
+        "top_left_caption": "our classic",
+        "heading": "Jhola",
+        "description": "<p>In Rajasthan, a celebration begins when the kanaath goes up. Before the shehnai, before the first guest, walls of printed cloth rise around an open courtyard, and an ordinary evening becomes a wedding. Generations have been married within them, fed within them, and danced within them until morning. Our Jhola carries that same print. Arches in bloom, bands of chevron and diamond, the reds and marigolds of a baraat at the door. Made for bazaar mornings, for gifting, for days with no occasion at all. The wedding ends and the kanaath comes down. This piece of it goes home with you.</p>",
+        "description_lines": 4,
+        "size": "",
+        "tax_note": "(Inclusive of all taxes.)",
+        "icon": "shopify://shop_images/Vector_1.png",
+        "cta": "Add to Cart",
+        "top_right_caption": "JHOLA"
+      }
+    },
+    "custom_featured_product_gathri": {
+      "type": "custom-featured-product",
+      "name": "Custom Featured Product",
+      "settings": {
+        "reverse_layout": false,
+        "featured_product": "gathri",
+        "bg_left_color": "#570f13",
+        "bg_right_image": "shopify://shop_images/tbk-home-gathri.jpg",
+        "bg_right_image_mobile": "shopify://shop_images/tbk-home-gathri.jpg",
+        "featured-product-left-bg": "shopify://shop_images/Frame_1321319393_3.jpg",
+        "top_left_caption": "our first",
+        "heading": "Gathri",
+        "description": "<p>Every Gathri begins with a knot, and every knot with someone thinking of you. Four corners of cloth, drawn together over fresh bhujia, the way gifts were wrapped in Bikaner’s homes long before ribbon and paper. Untie it slowly. The waiting is part of the gift.</p>",
+        "description_lines": 0,
+        "size": "",
+        "tax_note": "(Inclusive of all taxes.)",
+        "icon": "shopify://shop_images/Vector_1.png",
+        "cta": "Add to Cart",
+        "top_right_caption": "GATHRI"
+      }
+    },
     "custom_blogs_carousel_LcgrGA": {
       "type": "custom-blogs-carousel",
       "blocks": {
@@ -497,6 +539,8 @@
     "custom_audio_player_hKJxNx",
     "custom_banner_text_jUVQVz",
     "custom_images_grid_carousal_9HXCxw",
+    "custom_featured_product_jhola",
+    "custom_featured_product_gathri",
     "custom_blogs_carousel_LcgrGA",
     "custom_home_testimonials_hpAUPY",
     "custom_inset_video_karigars",

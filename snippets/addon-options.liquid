@@ -1,0 +1,13 @@
+{% comment %}
+  Add-on products that come in options a shopper has to choose before adding
+  (Jhola: Green or Red, chosen in its popup, snippets/addon-popup.liquid). Their
+  + Add on the PDP and cart drawer rails opens the popup instead of adding.
+
+  Output is a comma-wrapped list of handles, like 'addon-products'.
+
+  Usage:
+  {%- capture option_handles -%}{% render 'addon-options' %}{%- endcapture -%}
+  {%- assign marker = ',' | append: product.handle | append: ',' -%}
+  {%- if option_handles contains marker -%}...{%- endif -%}
+{% endcomment %}
+,jhola,

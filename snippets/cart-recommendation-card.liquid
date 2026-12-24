@@ -55,6 +55,18 @@
   if addon_handles contains addon_marker
     assign card_linkable = false
   endif
+
+  comment
+    Add-ons with options to choose (see 'addon-options', e.g. Jhola's colour):
+    the + opens the popup to choose instead of adding straight away.
+  endcomment
+  capture option_handles
+    render 'addon-options'
+  endcapture
+  assign card_choose = false
+  if option_handles contains addon_marker
+    assign card_choose = true
+  endif
 -%}
 
 <li class="cart-recommendations__item"{% unless card_linkable %} data-addon-popup="{{ recommendation.handle }}"{% endunless %}>
@@ -109,7 +121,17 @@
     </span>
   {%- endif -%}
 
-  {%- if quick_add -%}
+  {%- if quick_add and card_choose -%}
+    <button
+      type="button"
+      class="cart-recommendations__add"
+      data-addon-popup-choose="{{ recommendation.handle }}"
+      aria-haspopup="dialog"
+      aria-label="{{ 'products.product.add_to_cart' | t }}: {{ recommendation.title | escape }}, choose a colour"
+    >
+      {% render 'icon', icon: 'plus' %}
+    </button>
+  {%- elsif quick_add -%}
     <add-to-cart
       class="cart-recommendations__add"
       data-variant-id="{{ card_variant.id }}"

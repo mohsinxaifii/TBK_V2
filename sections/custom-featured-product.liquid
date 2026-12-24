@@ -13,6 +13,33 @@
     assign featured_variant = product.variants.first
   endif
 
+  comment
+    Add-on products (Gathri, Jhola: see 'addon-products') have no product page to
+    link to, so their photo opens their detail popup (snippets/addon-popup.liquid)
+    instead. One with options to choose ('addon-options': Jhola's colour) also
+    has its CTA open the popup, carrying the quantity set here across; the
+    colour is chosen there.
+  endcomment
+  assign is_addon = false
+  assign needs_choice = false
+  if product != blank
+    capture addon_handles
+      render 'addon-products'
+    endcapture
+    capture option_handles
+      render 'addon-options'
+    endcapture
+    assign product_marker = ',' | append: product.handle | append: ','
+    if addon_handles contains product_marker
+      assign is_addon = true
+    endif
+    if option_handles contains product_marker
+      assign needs_choice = true
+    endif
+  endif
+
+  assign description_lines = section.settings.description_lines | default: 0
+
   assign product_form_id = 'custom-featured-product-form-' | append: section.id
   assign quantity_id = 'custom-featured-product-quantity-' | append: section.id
   assign bg_right_image_mobile = section.settings.bg_right_image_mobile | default: section.settings.bg_right_image
@@ -58,7 +85,16 @@
     block at the top of the stack on mobile. Becomes a link to the product
     once one is assigned; without one it stays a plain wrapper.
   {%- endcomment -%}
-  {%- if product != blank -%}
+  {%- if is_addon -%}
+    <div
+      class="custom-featured-product__media"
+      data-addon-popup-choose="{{ product.handle }}"
+      role="button"
+      tabindex="0"
+      aria-haspopup="dialog"
+      aria-label="{{ product.title | escape }}: details"
+    >
+  {%- elsif product != blank -%}
     <a
       class="custom-featured-product__media"
       href="{{ product.url }}"
@@ -87,7 +123,7 @@
       width="{{ bg_right_image_mobile.width }}"
       height="{{ bg_right_image_mobile.height }}"
     >
-  {%- if product != blank -%}
+  {%- if product != blank and is_addon == false -%}
     </a>
   {%- else -%}
     </div>
@@ -109,7 +145,10 @@
       <div class="custom-featured-product-left-inner_upper">
         <p>{{ section.settings.top_left_caption }}</p>
         <p>{{ section.settings.heading }}</p>
-        <div class="custom-featured-product-left-description">
+        <div
+          class="custom-featured-product-left-description{% if description_lines > 0 %} custom-featured-product-left-description--clamped{% endif %}"
+          {% if description_lines > 0 %}style="--description-lines: {{ description_lines }};"{% endif %}
+        >
           <p>{{ section.settings.description }}</p>
         </div>
       </div>
@@ -180,7 +219,26 @@
             width="{{ section.settings.icon.width }}"
             height="{{ section.settings.icon.height }}"
           >
-          {% if product != blank and featured_variant != null %}
+          {% if needs_choice and featured_variant != null %}
+            <button
+              type="button"
+              class="custom-featured-product__cta"
+              data-addon-popup-choose="{{ product.handle }}"
+              data-addon-popup-qty-input="{{ quantity_id }}"
+              aria-haspopup="dialog"
+              {% unless featured_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              <span class="custom-featured-product__button-text">
+                {% if featured_variant.available %}
+                  {{ section.settings.cta }}
+                {% else %}
+                  Sold out
+                {% endif %}
+              </span>
+            </button>
+          {% elsif product != blank and featured_variant != null %}
             <product-form class="product-form" data-hide-errors="false" data-section-id="{{ section.id }}">
               <div class="product-form__error-message-wrapper" role="alert" hidden>
                 <span class="product-form__error-message"></span>
@@ -281,6 +339,16 @@
       "type": "richtext",
       "id": "description",
       "label": "Description"
+    },
+    {
+      "type": "range",
+      "id": "description_lines",
+      "label": "Description lines",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 0,
+      "info": "Cuts the description off after this many lines, ending in an ellipsis. 0 shows it all."
     },
     {
       "type": "text",
