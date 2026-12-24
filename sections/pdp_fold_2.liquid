@@ -1,94 +1,156 @@
+{%- comment -%}
+  PDP claims ("Prepared with discipline that remains unchanged.").
+  Figma: Paraat Bhujia 3508:5792 (desktop) / 3835:4794 (mobile),
+  Handmade Bhujia 3557:5194 (desktop) / 3557:4817 (mobile).
+  Both products share templates/product.json, so each claim block can be
+  limited to specific products; a block with no products picked shows on all.
+{%- endcomment -%}
 {{ 'pdp_fold_2.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'gsap.min.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'pdp_fold_2.js' | asset_url }}" defer="defer"></script>
 
-<div
-  class="pdp-fold-2-container"
-  data-section-id="{{ section.id }}"
-  data-animations-enabled="{{ settings.animations_reveal_on_scroll }}"
->
-  <div class="pdp-fold-2-left">
-    <h3 class="pdp-fold-2-heading">{{ section.settings.pdp_fold_2_left_heading }}</h3>
-    <div class="pdp-fold-2-list">
-      {% for block in section.blocks %}
-        <details
-          class="pdp-fold-2-item"
-          name="pdp-fold-2-accordion-{{ section.id }}"
-          {% if forloop.first %}open{% endif %}
-          {{ block.shopify_attributes }}
-        >
-          <summary class="pdp-fold-2-item-summary">
-            <span class="pdp-fold-2-item-question">{{ block.settings.bullet_text }}</span>
-            <span class="pdp-fold-2-item-icon" aria-hidden="true">
-              <span class="pdp-fold-2-item-icon-bar pdp-fold-2-item-icon-bar--h"></span>
-              <span class="pdp-fold-2-item-icon-bar pdp-fold-2-item-icon-bar--v"></span>
-            </span>
-          </summary>
-          <div class="pdp-fold-2-item-content">
-            <div class="pdp-fold-2-item-answer">{{ block.settings.bullet_content }}</div>
-          </div>
-        </details>
-      {% endfor %}
-    </div>
+{%- liquid
+  assign visible_count = 0
+  for block in section.blocks
+    assign show = true
+    if block.settings.products != blank and product
+      assign show = false
+      for p in block.settings.products
+        if p.id == product.id
+          assign show = true
+          break
+        endif
+      endfor
+    endif
+    if show
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if visible_count > 0 -%}
+  <div
+    class="pdp-fold-2-container"
+    data-section-id="{{ section.id }}"
+    data-animations-enabled="{{ settings.animations_reveal_on_scroll }}"
+  >
+    {%- if section.settings.pdp_fold_2_left_heading != blank -%}
+      <h2 class="pdp-fold-2-heading">{{ section.settings.pdp_fold_2_left_heading | newline_to_br }}</h2>
+    {%- endif -%}
+
+    <ul class="pdp-fold-2-claims pdp-fold-2-claims--count-{{ visible_count }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign show = true
+          if block.settings.products != blank and product
+            assign show = false
+            for p in block.settings.products
+              if p.id == product.id
+                assign show = true
+                break
+              endif
+            endfor
+          endif
+          unless show
+            continue
+          endunless
+
+          assign label_mobile = block.settings.label_mobile
+          if label_mobile == blank
+            assign label_mobile = block.settings.label | newline_to_br | replace: '<br />', ' '
+          endif
+        -%}
+        <li class="pdp-fold-2-bullet" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 480
+              | image_tag: class: 'pdp-fold-2-claim-image', loading: 'lazy', alt: '', width: 156, height: 262
+            }}
+          {%- else -%}
+            <img
+              class="pdp-fold-2-claim-image"
+              src="{{ block.settings.illustration | append: '.webp' | asset_url }}"
+              alt=""
+              width="156"
+              height="262"
+              loading="lazy"
+            >
+          {%- endif -%}
+          <p class="pdp-fold-2-claim-label pdp-fold-2-claim-label--desktop">
+            {{- block.settings.label | newline_to_br -}}
+          </p>
+          <p class="pdp-fold-2-claim-label pdp-fold-2-claim-label--mobile">{{ label_mobile }}</p>
+        </li>
+      {%- endfor -%}
+      {%- if visible_count == 5 -%}
+        <li class="pdp-fold-2-ornament" aria-hidden="true">
+          <img src="{{ 'pdp-claim-sun.svg' | asset_url }}" alt="" width="52" height="52" loading="lazy">
+        </li>
+      {%- endif -%}
+    </ul>
   </div>
-  <div class="pdp-fold-2-right">
-    <img
-      class="pdp-fold-2-right-image"
-      src="{{ section.settings.pdp_fold_2_right_image | image_url }}"
-      alt=""
-      loading="lazy"
-    >
-  </div>
-</div>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "PDP Fold 2",
+  "name": "PDP Claims",
   "settings": [
     {
-      "type": "text",
+      "type": "textarea",
       "id": "pdp_fold_2_left_heading",
-      "label": "Left Heading",
-      "default": "Prepared with a discipline that remains unchanged."
-    },
-    {
-      "type": "image_picker",
-      "id": "pdp_fold_2_right_image",
-      "label": "Right Image"
+      "label": "Heading",
+      "info": "Line breaks are kept.",
+      "default": "Prepared with discipline that\nremains unchanged."
     }
   ],
   "blocks": [
     {
       "type": "bullet",
-      "name": "Bullet",
+      "name": "Claim",
       "settings": [
         {
-          "type": "text",
-          "id": "bullet_text",
-          "label": "Heading"
+          "type": "select",
+          "id": "illustration",
+          "label": "Illustration",
+          "options": [
+            { "value": "pdp-claim-oil", "label": "Oil jar" },
+            { "value": "pdp-claim-fresh-oil", "label": "Fresh oil" },
+            { "value": "pdp-claim-bhatti", "label": "Bhatti" },
+            { "value": "pdp-claim-salt", "label": "Salt" },
+            { "value": "pdp-claim-hands", "label": "Skilled hands" }
+          ],
+          "default": "pdp-claim-oil"
         },
         {
-          "type": "richtext",
-          "id": "bullet_content",
-          "label": "Content"
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image",
+          "info": "Optional. Replaces the illustration above."
+        },
+        {
+          "type": "textarea",
+          "id": "label",
+          "label": "Text (desktop)",
+          "info": "Line breaks are kept."
+        },
+        {
+          "type": "text",
+          "id": "label_mobile",
+          "label": "Text (mobile)",
+          "info": "Optional. Defaults to the desktop text."
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Show only on these products",
+          "info": "Leave empty to show on every product."
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "PDP Fold 2",
-      "blocks": [
-        {
-          "type": "bullet"
-        },
-        {
-          "type": "bullet"
-        },
-        {
-          "type": "bullet"
-        }
-      ]
+      "name": "PDP Claims",
+      "blocks": [{ "type": "bullet" }, { "type": "bullet" }, { "type": "bullet" }]
     }
   ]
 }

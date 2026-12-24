@@ -13,11 +13,12 @@
       "type": "custom-banner",
       "name": "Custom Banner",
       "settings": {
+        "start_unmuted": true,
         "media_type": "video",
         "banner_image": "shopify://shop_images/Wireframe_-_4_1_b731baef-29b5-4baf-ba49-6ecb7f7b7d0a.jpg",
         "mobile_banner_image": "shopify://shop_images/Frame_5.jpg",
-        "banner_video": "shopify://files/videos/Brand FILM FOR WINDOW FINAL.mp4",
-        "mobile_banner_video": "shopify://files/videos/BRAND FILM FOR MOBILE FINAL.mp4"
+        "banner_video": "shopify://files/videos/TBK BRAND FILM WEB V.mp4",
+        "mobile_banner_video": "shopify://files/videos/TBK BRAND FILM MOB V 2.mp4"
       }
     },
     "custom_featured_product_rwnxPP": {
@@ -27,8 +28,8 @@
         "reverse_layout": false,
         "featured_product": "paraat-bhujia",
         "bg_left_color": "#570f13",
-        "bg_right_image": "shopify://shop_images/Frame_4.png",
-        "bg_right_image_mobile": "shopify://shop_images/Frame_4.png",
+        "bg_right_image": "shopify://shop_images/PB2_cf683349-c308-4b5a-b389-3db49328bdeb.png",
+        "bg_right_image_mobile": "shopify://shop_images/PB2_cf683349-c308-4b5a-b389-3db49328bdeb.png",
         "featured-product-left-bg": "shopify://shop_images/Frame_1321319393_3.jpg",
         "top_left_caption": "our first",
         "heading": "Paraat Bhujia",
@@ -47,31 +48,25 @@
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_27_59_PM_1.png",
-            "title": "Made in high Oleic sunflower oil",
-            "floater": "High oleic sunflower oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia."
+            "title": "Made in \nOmega rich oil",
+            "floater": "Omega rich oil is used for its clean flavour and stability, helping retain the distinct taste of bhujia.",
+            "title_mobile": "Made in Omega rich Oil"
           }
         },
         "value_iXAcUw": {
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_29_49_PM_1.png",
-            "title": "No re-use of oil, for purity of taste",
-            "floater": "Fresh oil is used for every batch, keeping the flavour clean and balanced."
-          }
-        },
-        "value_8pQkUR": {
-          "type": "value",
-          "settings": {
-            "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_31_29_PM_1.png",
-            "title": "Slow-cooked in traditional Bhatti",
-            "floater": "Each batch is slow-cooked in a traditional bhatti, allowing the heat to be carefully controlled throughout."
+            "title": "No re-use of oil, \nfor purity of taste",
+            "floater": "Fresh oil is used for every batch, keeping the flavour clean and balanced.",
+            "title_mobile": "Fresh Oil for purity of taste"
           }
         },
         "value_W467ek": {
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_33_11_PM_1.png",
-            "title": "Made with low sodium salt",
+            "title": "Made with \nlow sodium salt",
             "floater": "Low sodium salt keeps the seasoning measured, allowing the flavour of the ingredients to remain clear."
           }
         },
@@ -79,15 +74,15 @@
           "type": "value",
           "settings": {
             "icon": "shopify://shop_images/ChatGPT_Image_Jul_9_2026_05_35_34_PM_1.png",
-            "title": "Prepared by skilled hands in batches",
-            "floater": "Each batch is prepared by experienced hands, carrying forward a craft passed down through generations."
+            "title": "Prepared by skilled \nhands in batches",
+            "floater": "Each batch is prepared by experienced hands, carrying forward a craft passed down through generations.",
+            "title_mobile": "Prepared by skilled hands"
           }
         }
       },
       "block_order": [
         "value_DE3bCT",
         "value_iXAcUw",
-        "value_8pQkUR",
         "value_W467ek",
         "value_8mgV7n"
       ],
@@ -103,8 +98,8 @@
         "reverse_layout": true,
         "featured_product": "handmade-bhujia",
         "bg_left_color": "#570f13",
-        "bg_right_image": "shopify://shop_images/Frame_4_77881c9d-3024-4964-9e21-b704c7fe1794.png",
-        "bg_right_image_mobile": "shopify://shop_images/Frame_4_77881c9d-3024-4964-9e21-b704c7fe1794.png",
+        "bg_right_image": "shopify://shop_images/HBW2_f7d40a51-386d-4600-b0b8-5ff040916e83.png",
+        "bg_right_image_mobile": "shopify://shop_images/HBW2_f7d40a51-386d-4600-b0b8-5ff040916e83.png",
         "featured-product-left-bg": "shopify://shop_images/Frame_1321319393_3.jpg",
         "top_left_caption": "our classic",
         "heading": "Handmade Bhujia",
@@ -185,7 +180,7 @@
         "image_hUxcYN": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/New_11_1_1.png",
+            "desktop_image": "shopify://shop_images/tbk-home-lifestyle-1.jpg",
             "link": "",
             "open_in_new_tab": false
           }
@@ -193,7 +188,7 @@
         "image_fnmVPi": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/lifestyle_2.png",
+            "desktop_image": "shopify://shop_images/tbk-home-lifestyle-2.jpg",
             "link": "",
             "open_in_new_tab": false
           }
@@ -201,7 +196,7 @@
         "image_RNaA8A": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/lifestyle_3_1.png",
+            "desktop_image": "shopify://shop_images/tbk-home-lifestyle-3.jpg",
             "link": "",
             "open_in_new_tab": false
           }
@@ -209,7 +204,7 @@
         "image_Q8mn7i": {
           "type": "image",
           "settings": {
-            "desktop_image": "shopify://shop_images/Frame_8_0d97b58e-3f5c-498f-9221-3d56269b410f.png",
+            "desktop_image": "shopify://shop_images/tbk-home-lifestyle-4.jpg",
             "link": "",
             "open_in_new_tab": false
           }
@@ -455,25 +450,16 @@
         "padding_bottom": 0
       }
     },
-    "custom_image_content_cDqBtQ": {
-      "type": "custom-image-content",
-      "blocks": {
-        "slide_karigars_3": {
-          "type": "slide",
-          "settings": {
-            "portrait": "shopify://shop_images/Frame_1321317929_1.jpg",
-            "header": "BEHIND THE CRAFT",
-            "title": "The Karigars",
-            "content": "<p>For <strong>Dhiman Singhji, </strong>the work has never been about making more, but making it right. Years of practice have shaped a way of working where the hand leads, and the eye decides when a batch is ready. There is a quiet satisfaction in knowing that the method remains unchanged. In a time where most things are made by machines, he believes there are still a few who understand the value of craft done by hand. To him, it is not just preparation, but a responsibility to keep the original form of these recipes intact.<br/><br/></p>"
-          }
-        }
-      },
-      "block_order": [
-        "slide_karigars_3"
-      ],
-      "name": "Custom Image Content",
+    "custom_inset_video_karigars": {
+      "type": "custom-inset-image",
+      "name": "Karigars Video",
       "settings": {
-        "bg_image": "shopify://shop_images/Frame_1321317927.jpg"
+        "sound_toggle": true,
+        "video": "shopify://files/videos/TBK KARIGAR HORIZONTAL.mp4",
+        "video_ratio_desktop": "1.7778",
+        "video_mobile": "shopify://files/videos/TBK KARIGAR AD 9-16 FOR WEBSITE.mp4",
+        "video_ratio_mobile": "0.5625",
+        "full_width": true
       }
     },
     "custom_bg_heading_ykifF8": {
@@ -513,7 +499,7 @@
     "custom_images_grid_carousal_9HXCxw",
     "custom_blogs_carousel_LcgrGA",
     "custom_home_testimonials_hpAUPY",
-    "custom_image_content_cDqBtQ",
+    "custom_inset_video_karigars",
     "custom_bg_heading_ykifF8",
     "custom_intro_popup"
   ]

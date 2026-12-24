@@ -1,3 +1,44 @@
+// Desktop/mobile hero video pair: play only the cut that matches the
+// viewport (same breakpoint as the CSS), pause the other.
+(() => {
+  const mq = window.matchMedia('(max-width: 768px)');
+  const sync = () => {
+    document.querySelectorAll('.page-top-banner-container').forEach((banner) => {
+      const desktop = banner.querySelector('.page-top-banner-video--desktop');
+      const mobile = banner.querySelector('.page-top-banner-video--mobile');
+      if (!desktop || !mobile) return;
+      const [on, off] = mq.matches ? [mobile, desktop] : [desktop, mobile];
+      off.pause();
+      on.muted = true;
+      const p = on.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  };
+  // Same sound control as the home brand film (custom-banner-audio.js).
+  const attachSound = () => {
+    if (!window.TBKVideoSound) return;
+    document.querySelectorAll('.page-top-banner-container').forEach((banner) => {
+      const videos = Array.from(banner.querySelectorAll('.page-top-banner-video'));
+      window.TBKVideoSound.attach({
+        root: banner,
+        container: banner,
+        muteButton: banner.querySelector('.custom-banner-mute-toggle'),
+        videos,
+      });
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      sync();
+      attachSound();
+    });
+  } else {
+    sync();
+    attachSound();
+  }
+  mq.addEventListener('change', sync);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   const banners = document.querySelectorAll('.page-top-banner-container');
   if (!banners.length) return;
