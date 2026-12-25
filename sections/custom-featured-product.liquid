@@ -18,7 +18,13 @@
     link to, so their photo opens their detail popup (snippets/addon-popup.liquid)
     instead. One with options to choose ('addon-options': Jhola's colour) also
     has its CTA open the popup, carrying the quantity set here across; the
-    colour is chosen there.
+    colour is chosen there. That CTA asks the add-on guard first
+    (data-addon-guard-check), so with no bhujia in the cart it gets the same
+    message and guidance as a refused add instead of a popup that can't add.
+
+    On the homepage a product's section is marked with its handle, so the add-on
+    guard (assets/addon-guard.js) can bring the shopper back up to a bhujia when
+    an add-on is refused for want of one.
   endcomment
   assign is_addon = false
   assign needs_choice = false
@@ -72,6 +78,7 @@
 <div
   class="{{ layout_classes }}"
   {% if panel_style != blank %}style="{{ panel_style }}"{% endif %}
+  {% if template.name == 'index' and product != blank and is_addon == false %}data-featured-product-section="{{ product.handle }}"{% endif %}
 >
   {%- comment -%}
     The half the card sits on. A flat colour rather than artwork, so it is a
@@ -225,6 +232,7 @@
               class="custom-featured-product__cta"
               data-addon-popup-choose="{{ product.handle }}"
               data-addon-popup-qty-input="{{ quantity_id }}"
+              data-addon-guard-check
               aria-haspopup="dialog"
               {% unless featured_variant.available %}
                 disabled

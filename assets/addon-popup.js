@@ -138,6 +138,30 @@
     return input ? parseInt(input.value, 10) || 1 : 1;
   };
 
+  /* A chooser standing in for an add-to-cart button (the homepage Jhola CTA,
+     data-addon-guard-check) asks the add-on guard first: with no bhujia in the
+     cart the shopper gets the guard's message and is taken to the bhujia,
+     rather than choosing a colour for an add that would be refused. */
+  const choose = (chooser) => {
+    const handle = chooser.dataset.addonPopupChoose;
+    const qty = qtyFrom(chooser);
+    const guard = window.TBKAddonGuard;
+    if (!chooser.hasAttribute('data-addon-guard-check') || !guard) {
+      open(handle, { qty });
+      return;
+    }
+    if (chooser.dataset.addonChecking) return;
+    chooser.dataset.addonChecking = 'true';
+    guard
+      .allows(handle)
+      .then((allowed) => {
+        if (allowed) open(handle, { qty });
+      })
+      .finally(() => {
+        delete chooser.dataset.addonChecking;
+      });
+  };
+
   document.addEventListener('click', (event) => {
     // The rails swallow the click that ends a drag-scroll; don't open on it.
     if (event.defaultPrevented) return;
@@ -145,7 +169,7 @@
     const chooser = event.target.closest('[data-addon-popup-choose]');
     if (chooser) {
       event.preventDefault();
-      open(chooser.dataset.addonPopupChoose, { qty: qtyFrom(chooser) });
+      choose(chooser);
       return;
     }
 
@@ -164,7 +188,7 @@
     const chooser = event.target.closest('[data-addon-popup-choose]');
     if (chooser && chooser === event.target && chooser.tagName !== 'BUTTON') {
       event.preventDefault();
-      open(chooser.dataset.addonPopupChoose, { qty: qtyFrom(chooser) });
+      choose(chooser);
       return;
     }
     const opener = event.target.closest('[data-addon-popup-open]');

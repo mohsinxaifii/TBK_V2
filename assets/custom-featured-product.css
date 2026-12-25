@@ -643,3 +643,10 @@
         line-height: var(--font-featured-product-heading-line-height-xs);
     }
 }
+
+/* Focused by the add-on guard when it brings the shopper back up to this
+   section (assets/addon-guard.js): a landing point for the keyboard, not a
+   control, so no ring. */
+.custom-featured-product-container[data-featured-product-section]:focus {
+  outline: none;
+}
