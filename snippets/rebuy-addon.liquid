@@ -1,0 +1,505 @@
+{% comment %}
+  Rebuy Product Add-on (widget 324822)
+  The Bikaneri Kitchen theme styling
+  File: snippets/rebuy-product-addon.liquid
+  Render: {% render 'rebuy-product-addon' %}
+{% endcomment %}
+
+<script>
+/* Liquid prices are in paise, Rebuy prices are in rupees */
+window.rebuyMainProductPrice = {{ product.selected_or_first_available_variant.price | default: 0 | divided_by: 100.0 }};
+
+window.rebuyAddonTotalWithMain = function(addonSubtotal) {
+  addonSubtotal = Number(addonSubtotal || 0);
+  var mainPrice = Number(window.rebuyMainProductPrice || 0);
+
+  if (addonSubtotal <= 0) return addonSubtotal;
+
+  return addonSubtotal + mainPrice;
+};
+
+/* Update the total when the shopper changes the main product's variant */
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof subscribe !== 'function' || typeof PUB_SUB_EVENTS === 'undefined') return;
+
+  subscribe(PUB_SUB_EVENTS.variantChange, function(event) {
+    var variant = event && event.data && event.data.variant;
+    if (!variant) return;
+
+    window.rebuyMainProductPrice = variant.price / 100;
+
+    var el = document.querySelector('#rebuy-widget-324822');
+    while (el && !el.__vue__) el = el.parentElement;
+    if (el) el.__vue__.$forceUpdate();
+  });
+});
+</script>
+
+<script id="rebuy-widget-324822" type="text/template">
+<div class="rebuy-widget"
+   v-cloak
+   v-on:click="stopPropagation($event)"
+   v-bind:id="'rebuy-widget-' + id"
+   v-bind:class="['widget-type-' + config.type.replace('_','-'), products.length > 0 ? 'is-visible' : 'is-hidden', 'widget-layout-' + currentLayout()]">
+
+   <div class="rebuy-widget-container">
+       <div class="rebuy-widget-content">
+           <div class="rebuy-timer" v-if="hasTimer()">
+               <p class="rebuy-timer-title" v-if="config.language.timer_title">
+                   <span v-html="config.language.timer_title"></span> <span class="rebuy-timer-minutes" v-html="config.timer.duration_minutes"></span>:<span class="rebuy-timer-seconds" v-html="config.timer.duration_seconds"></span>
+               </p>
+           </div>
+
+           <h3 class="super-title" v-if="config.language.super_title != ''" v-html="config.language.super_title"></h3>
+           <h4 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h4>
+           <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+           <div class="rebuy-addon">
+               <div class="rebuy-addon__items">
+
+                   <div
+                     class="rebuy-addon__item"
+                     v-for="(product, product_index) in products"
+                     v-bind:class="{'is-selected': product.selected}"
+                     v-on:click="product.selected = !product.selected">
+
+                       <div class="rebuy-addon__item-checkbox" v-on:click.stop>
+                           <label class="rebuy-checkbox-label">
+                               <input
+                                   class="checkbox-input rebuy-checkbox"
+                                   v-model="product.selected"
+                                   v-bind:aria-label="'Add ' + product.title"
+                                   type="checkbox"
+                                   v-on:click.stop />
+                           </label>
+                       </div>
+
+                       <div class="rebuy-addon__item-image" v-bind:style="imageStyles">
+                           <a
+                             v-bind:href="learnMoreURL(product)"
+                             target="_blank"
+                             rel="noopener"
+                             v-on:click.stop>
+                               <img v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="product.title">
+                           </a>
+                       </div>
+
+                       <div class="rebuy-addon__item-info">
+                           <div class="rebuy-addon__item-product-title rebuy-product-title">
+                               <a
+                                 v-bind:href="learnMoreURL(product)"
+                                 target="_blank"
+                                 rel="noopener"
+                                 v-html="product.title"
+                                 v-on:click.stop>
+                               </a>
+                           </div>
+
+                           <div class="rebuy-addon__item-variant-title rebuy-variant-title" v-if="showVariantTitle(product)" v-html="product.selected_variant.title"></div>
+
+                           <div class="rebuy-addon__item-product-review rebuy-product-review" v-if="hasProductReviews(product)" aria-label="product star rating">
+                               <span class="rebuy-star-rating">
+                                   <span
+                                       v-if="product.reviews.star_rating"
+                                       class="rebuy-star-rating-value sr-only"
+                                       v-html="product.reviews.star_rating + ' stars out of 5 stars'">
+                                   </span>
+                                   <span class="rebuy-star-rating-background"></span>
+                                   <span class="rebuy-star-rating-foreground" v-bind:style="{ width: productReviewRatingPercentage(product) }"></span>
+                               </span>
+                               <span class="rebuy-review-count" v-html="productReviewCount(product)"></span>
+                           </div>
+
+                           <div class="rebuy-addon__item-product-price rebuy-product-price">
+                               <div v-if="variantOnSale(product, product.selected_variant)">
+                                   <span class="rebuy-money sale">
+                                       <span class="sr-only">Sale price</span>
+                                       <span v-html="String(formatMoney(variantPrice(product, product.selected_variant))).replace('.00', '')"></span>
+                                   </span>
+                                   <span class="rebuy-money compare-at">
+                                       <span class="sr-only">Original price</span>
+                                       <span v-html="String(formatMoney(variantCompareAtPrice(product, product.selected_variant))).replace('.00', '')"></span>
+                                   </span>
+                               </div>
+
+                               <div v-if="!(variantOnSale(product, product.selected_variant))">
+                                   <span class="rebuy-money">
+                                       <span class="sr-only">Price</span>
+                                       <span v-html="String(formatMoney(variantPrice(product, product.selected_variant))).replace('.00', '')"></span>
+                                   </span>
+                               </div>
+                           </div>
+
+                           <div
+                             class="rebuy-addon__item-product-options rebuy-product-options"
+                             v-if="showVariantSelect(product)"
+                             v-on:click.stop>
+
+                              <select
+                                class="rebuy-product-variant-select"
+                                v-bind:aria-label="'variant of ' + product.title"
+                                v-model="product.selected_variant_id"
+                                v-on:change="selectVariant(product)"
+                                v-on:click.stop>
+                                <template v-for="variant in product.variants">
+                                  <option v-bind:value="variant.id" v-text="variant.title"></option>
+                                </template>
+                              </select>
+
+                              <div v-if="displayColorSwatches(option)" v-for="option in product.options" class="rebuy-color-swatches" v-on:click.stop>
+                                  <div v-for="(value, value_index) in filterOOSOptions(option, product)" class="rebuy-color-swatch">
+                                      <input
+                                          :name="id + '-color-' + product_index"
+                                          :id="id + '-color-' + product_index + '-' + value + '-' + value_index"
+                                          :checked="value_index == 0"
+                                          :value="value"
+                                          type="radio"
+                                          class="rebuy-color-input hide"
+                                          v-on:change="selectVariantByColor(product, value, product_index)"
+                                          v-on:click.stop>
+                                      <label
+                                          :for="id + '-color-' + product_index + '-' + value + '-' + value_index"
+                                          :style="{ backgroundColor: value }"
+                                          :title="value"
+                                          class="rebuy-color-label"
+                                          v-on:click.stop></label>
+                                  </div>
+                              </div>
+
+                              <div v-if="displaySizeSwatches(option)" v-for="option in product.options" class="mt-10 rebuy-size-swatches" v-on:click.stop>
+                                  <div v-for="(value, value_index) in filterOOSOptions(option, product)" class="rebuy-size-swatch">
+                                      <input
+                                          :name="id + '-size-' + product_index"
+                                          :id="id + '-size-' + product_index + '-' + value"
+                                          :checked="value_index == 0"
+                                          :value="value"
+                                          type="radio"
+                                          class="rebuy-size-input hide"
+                                          v-on:change="selectVariantBySize(product, value, product_index)"
+                                          v-on:click.stop>
+                                      <label
+                                          :for="id + '-size-' + product_index + '-' + value"
+                                          class="rebuy-size-label"
+                                          v-text="value"
+                                          v-on:click.stop></label>
+                                  </div>
+                              </div>
+                           </div>
+
+                           <div class="rebuy-addon__item-product-description rebuy-product-description" v-if="showProductDescription(product)" v-html="text(product.body_html)"></div>
+
+                           <div class="rebuy-addon__item-learn-more" v-if="hasLearnMore()" v-on:click.stop>
+                               <a
+                                   class="rebuy-addon__item-learn-more-link"
+                                   v-bind:href="learnMoreURL(product)"
+                                   v-on:click.stop="learnMore(product);"
+                                   v-html="config.language.learn_more_label"
+                                   rel="nofollow">
+                               </a>
+                           </div>
+                       </div>
+                   </div>
+
+               </div>
+
+               <div class="rebuy-addon__subtotal" v-if="subtotal() > 0">
+                   <strong class="rebuy-addon__subtotal-label" v-html="config.language.total_price_label"></strong>
+                   <div class="rebuy-addon__subtotal-value" v-if="bundleOnSale()">
+                       <span class="rebuy-money sale">
+                           <span class="sr-only">Sale price</span>
+                           <span v-html="String(formatMoney(window.rebuyAddonTotalWithMain(subtotal()))).replace('.00', '')"></span>
+                       </span>
+                       <span class="rebuy-money compare-at">
+                           <span class="sr-only">Original price</span>
+                           <span v-html="String(formatMoney(window.rebuyAddonTotalWithMain(compareAtSubtotal()))).replace('.00', '')"></span>
+                       </span>
+                   </div>
+                   <div class="rebuy-addon__subtotal-value" v-if="!(bundleOnSale())">
+                       <span class="rebuy-money">
+                           <span class="sr-only">Price</span>
+                           <span v-html="String(formatMoney(window.rebuyAddonTotalWithMain(subtotal()))).replace('.00', '')"></span>
+                       </span>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+</div>
+</script>
+
+<style>
+#rebuy-widget-324822 {
+  --tbk-maroon: #570F13;
+  --tbk-cream: #FFFDEE;
+  --tbk-sand: #F6EEDA;
+  --tbk-sand-deep: #EADBB5;
+  --tbk-sand-line: #E3D3AA;
+  --tbk-gold: #D0AA5D;
+  --tbk-ink: #181818;
+  --tbk-display: var(--font-family-display, "Baskervville", serif);
+  --tbk-body: var(--font-body-family, "Assistant", sans-serif);
+  --tbk-price: "IBM Plex Serif", serif;
+
+  width: 100%;
+  margin: 16px 0;
+  color: var(--tbk-ink);
+  font-family: var(--tbk-body);
+  text-align: left;
+}
+#rebuy-widget-324822 *,
+#rebuy-widget-324822 *::before,
+#rebuy-widget-324822 *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+/* Screen-reader-only labels */
+#rebuy-widget-324822 .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Heading with gold rule */
+#rebuy-widget-324822 .super-title,
+#rebuy-widget-324822 .description {
+  margin: 0 0 8px;
+  text-align: left;
+}
+#rebuy-widget-324822 .primary-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-family: var(--tbk-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--tbk-maroon);
+  text-align: left;
+}
+#rebuy-widget-324822 .primary-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--tbk-gold);
+}
+
+/* Items */
+#rebuy-widget-324822 .rebuy-addon__items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+#rebuy-widget-324822 .rebuy-addon__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--tbk-sand);
+  border: 1px solid var(--tbk-sand-line);
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+#rebuy-widget-324822 .rebuy-addon__item.is-selected {
+  border-color: var(--tbk-maroon);
+}
+
+/* Checkbox */
+#rebuy-widget-324822 .rebuy-addon__item-checkbox {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+#rebuy-widget-324822 .rebuy-checkbox-label {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  cursor: pointer;
+}
+#rebuy-widget-324822 .rebuy-checkbox-label::before,
+#rebuy-widget-324822 .rebuy-checkbox-label::after {
+  content: none;
+}
+#rebuy-widget-324822 input.rebuy-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  background: var(--tbk-cream);
+  border: 2px solid var(--tbk-cream);
+  box-shadow: 0 0 0 1px var(--tbk-maroon);
+  cursor: pointer;
+}
+#rebuy-widget-324822 input.rebuy-checkbox:checked {
+  background: var(--tbk-gold);
+}
+#rebuy-widget-324822 input.rebuy-checkbox::before {
+  content: none;
+}
+#rebuy-widget-324822 input.rebuy-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 7px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--tbk-maroon);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* Image */
+#rebuy-widget-324822 .rebuy-addon__item-image {
+  flex: 0 0 72px;
+  width: 72px !important;
+  max-width: 72px !important;
+  margin: 0;
+  padding: 0;
+  background: var(--tbk-sand-deep);
+}
+#rebuy-widget-324822 .rebuy-addon__item-image a {
+  display: block;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+}
+#rebuy-widget-324822 .rebuy-addon__item-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info */
+#rebuy-widget-324822 .rebuy-addon__item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+#rebuy-widget-324822 .rebuy-addon__item-product-title {
+  margin: 0;
+  font-family: var(--tbk-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#rebuy-widget-324822 .rebuy-addon__item-product-title a {
+  color: var(--tbk-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+#rebuy-widget-324822 .rebuy-addon__item-product-title a:hover {
+  color: var(--tbk-maroon);
+}
+#rebuy-widget-324822 .rebuy-addon__item-variant-title {
+  margin: 0;
+  font-size: 12px;
+  opacity: .65;
+}
+#rebuy-widget-324822 .rebuy-addon__item-product-price {
+  margin: 0;
+}
+#rebuy-widget-324822 .rebuy-money {
+  margin-right: 6px;
+  font-family: var(--tbk-price);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tbk-ink);
+}
+#rebuy-widget-324822 .rebuy-money.compare-at {
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: line-through;
+  opacity: .6;
+}
+
+/* Variant dropdown */
+#rebuy-widget-324822 .rebuy-addon__item-product-options {
+  width: 100%;
+  max-width: 180px;
+  margin: 2px 0 0;
+}
+#rebuy-widget-324822 select.rebuy-product-variant-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 0 28px 0 10px;
+  font-family: var(--tbk-body);
+  font-size: 13px;
+  color: var(--tbk-ink);
+  background-color: var(--tbk-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23570F13' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  border: 1px solid var(--tbk-ink);
+  cursor: pointer;
+}
+
+/* Learn more */
+#rebuy-widget-324822 .rebuy-addon__item-learn-more {
+  margin: 0;
+}
+#rebuy-widget-324822 .rebuy-addon__item-learn-more-link {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tbk-maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Total */
+#rebuy-widget-324822 .rebuy-addon__subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: var(--tbk-maroon);
+  color: var(--tbk-cream);
+  outline: 1px solid var(--tbk-gold);
+  outline-offset: -5px;
+}
+#rebuy-widget-324822 .rebuy-addon__subtotal-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tbk-gold);
+}
+#rebuy-widget-324822 .rebuy-addon__subtotal-value .rebuy-money {
+  margin: 0 0 0 6px;
+  font-size: 18px;
+  color: var(--tbk-cream);
+}
+#rebuy-widget-324822 input:focus-visible,
+#rebuy-widget-324822 select:focus-visible,
+#rebuy-widget-324822 a:focus-visible {
+  outline: 2px solid var(--tbk-maroon);
+  outline-offset: 2px;
+}
+</style>

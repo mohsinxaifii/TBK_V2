@@ -1016,5 +1016,13 @@
       and the cart drawer (any page, since the drawer is everywhere).
     {%- endcomment -%}
     {% render 'addon-popup' %}
+
+    {%- comment -%}
+      Rebuy (set up by Anphonic): templates for the product page's add-on widget
+      (324822, snippets/rebuy-addon.liquid) and "Frequently Added Together"
+      bundle (324821, snippets/rebuy-template.liquid).
+    {%- endcomment -%}
+    {% render 'rebuy-template' %}
+    {% render 'rebuy-addon' %}
   </body>
 </html>

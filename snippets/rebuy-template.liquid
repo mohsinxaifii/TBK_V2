@@ -1,0 +1,646 @@
+{% comment %}
+  Rebuy Custom Template - Horizontal Bundle (No Offers/Discounts)
+  The Bikaneri Kitchen theme styling
+  File: snippets/rebuy-horizontal-bundle.liquid
+{% endcomment %}
+
+<script id="rebuy-dynamic-bundle-template" type="text/template">
+<div id="rebuy-bundle-widget" class="rebuy-bundle-widget">
+
+  <div class="rebuy-bundle-header">
+    <h2 id="rebuy-bundle-title" class="rebuy-bundle-title">Frequently Added Together</h2>
+    <span class="rebuy-bundle-ornament" aria-hidden="true"><i></i></span>
+  </div>
+
+  <div id="rebuy-bundle-container" class="rebuy-bundle-container">
+    <div id="rebuy-bundle-flex-row" class="rebuy-bundle-flex-row">
+
+      <div id="rebuy-bundle-products-section" class="rebuy-bundle-products-section">
+        <template v-for="(product, index) in products">
+
+          <div
+            class="rebuy-bundle-product-item"
+            v-bind:class="{'rebuy-product-unselected': !product.selected}"
+            v-on:click="product.selected = !product.selected">
+
+            <div class="rebuy-product-checkbox-wrapper">
+              <input
+                type="checkbox"
+                v-model="product.selected"
+                v-bind:aria-label="'Include ' + product.title"
+                class="rebuy-product-checkbox"
+                v-on:click.stop>
+            </div>
+
+            <div class="rebuy-product-content">
+              <div class="rebuy-product-image-area">
+                <a
+                  :href="learnMoreURL(product)"
+                  class="rebuy-product-link"
+                  v-on:click.stop>
+                  <img
+                    :src="itemImage(product, product.selected_variant, '600x600')"
+                    :alt="product.title"
+                    class="rebuy-product-image">
+                </a>
+              </div>
+            </div>
+
+            <div class="rebuy-product-details">
+              <h3 class="rebuy-product-title">
+                <a
+                  :href="learnMoreURL(product)"
+                  class="rebuy-product-title-link"
+                  v-html="product.title"
+                  v-on:click.stop>
+                </a>
+              </h3>
+
+              <div class="rebuy-product-price">
+                <span
+                  class="rebuy-money"
+                  v-bind:class="{'sale': variantOnSale(product, product.selected_variant)}"
+                  v-html="String(formatMoney(variantPrice(product, product.selected_variant))).replace('.00', '')">
+                </span>
+                <span
+                  class="rebuy-money compare-at"
+                  v-if="variantOnSale(product, product.selected_variant)"
+                  v-html="String(formatMoney(variantCompareAtPrice(product, product.selected_variant))).replace('.00', '')">
+                </span>
+              </div>
+
+              <div
+                class="rebuy-product-options"
+                v-if="showVariantSelect(product)"
+                v-on:click.stop>
+                <select
+                  class="rebuy-product-variant-select"
+                  v-bind:aria-label="'variant of ' + product.title"
+                  v-model="product.selected_variant_id"
+                  v-on:change="selectVariant(product)"
+                  v-on:click.stop>
+                  <template v-for="variant in product.variants">
+                    <option v-bind:value="variant.id" v-text="variant.title"></option>
+                  </template>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="rebuy-product-divider" v-if="index < products.length - 1">
+            <span class="rebuy-plus-icon">+</span>
+          </div>
+
+        </template>
+      </div>
+
+      <div id="rebuy-bundle-summary" class="rebuy-bundle-summary">
+        <div id="rebuy-bundle-total" class="rebuy-bundle-total">
+          <span
+            class="rebuy-bundle-savings-badge"
+            v-if="compareAtSubtotal() > subtotal()"
+            v-text="Math.round((compareAtSubtotal() - subtotal()) / compareAtSubtotal() * 100) + '% OFF'">
+          </span>
+
+          <span id="rebuy-bundle-total-label" class="rebuy-bundle-total-label">Total Price</span>
+
+          <span
+            id="rebuy-bundle-total-price"
+            class="rebuy-bundle-total-price"
+            v-html="String(formatMoney(subtotal())).replace('.00', '')">
+          </span>
+
+          <span
+            class="rebuy-money compare-at"
+            v-if="compareAtSubtotal() > subtotal()"
+            v-html="String(formatMoney(compareAtSubtotal())).replace('.00', '')">
+          </span>
+
+          <span class="rebuy-bundle-tax-note">(Inclusive of all taxes.)</span>
+        </div>
+
+        <div id="rebuy-bundle-actions" class="rebuy-bundle-actions">
+          <button
+            type="button"
+            id="rebuy-add-to-cart-button"
+            class="rebuy-add-to-cart-button"
+            v-bind:disabled="subtotal() <= 0"
+            v-on:click.stop="addSelectedProductsToCart(); window.rebuyFBTLoader($event)">
+            <span class="rebuy-btn-text">Add to Cart</span>
+            <span class="rebuy-btn-loader"></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</script>
+
+<script>
+window.rebuyFBTLoader = function(e) {
+  const btn = e.currentTarget;
+  if (!btn) return;
+
+  btn.classList.add('rebuy-loading');
+  btn.disabled = true;
+
+  let timer;
+  const reset = function() {
+    btn.classList.remove('rebuy-loading');
+    btn.disabled = false;
+    clearTimeout(timer);
+    document.removeEventListener('rebuy:cart.change', handler);
+  };
+  const handler = function() {
+    reset();
+    try {
+      if (window.Rebuy && Rebuy.SmartCart) {
+        Rebuy.SmartCart.show();
+      }
+    } catch (err) {}
+  };
+
+  document.addEventListener('rebuy:cart.change', handler);
+  timer = setTimeout(reset, 8000);
+};
+</script>
+
+<style>
+/* Section behind the widget */
+.shopify-section:has(#rebuy-bundle-widget),
+.shopify-section:has([data-rebuy-id] #rebuy-bundle-widget) {
+  background: #FFFDEE;
+}
+
+#rebuy-bundle-widget {
+  --tbk-maroon: #570F13;
+  --tbk-maroon-deep: #6D1318;
+  --tbk-cream: #FFFDEE;
+  --tbk-sand: #F6EEDA;
+  --tbk-sand-deep: #EADBB5;
+  --tbk-sand-line: #E3D3AA;
+  --tbk-gold: #D0AA5D;
+  --tbk-ink: #181818;
+  --tbk-display: var(--font-family-display, "Baskervville", serif);
+  --tbk-body: var(--font-body-family, "Assistant", sans-serif);
+  --tbk-price: "IBM Plex Serif", serif;
+  --tbk-button: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  box-sizing: border-box;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  color: var(--tbk-ink);
+  font-family: var(--tbk-body);
+}
+
+#rebuy-bundle-widget *,
+#rebuy-bundle-widget *::before,
+#rebuy-bundle-widget *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+/* Header */
+#rebuy-bundle-widget .rebuy-bundle-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+#rebuy-bundle-widget #rebuy-bundle-title {
+  margin: 0;
+  font-family: var(--tbk-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--tbk-maroon);
+}
+#rebuy-bundle-widget .rebuy-bundle-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+#rebuy-bundle-widget .rebuy-bundle-ornament::before,
+#rebuy-bundle-widget .rebuy-bundle-ornament::after {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: var(--tbk-gold);
+}
+#rebuy-bundle-widget .rebuy-bundle-ornament i {
+  width: 7px;
+  height: 7px;
+  background: var(--tbk-gold);
+  transform: rotate(45deg);
+}
+
+/* Frame */
+#rebuy-bundle-widget #rebuy-bundle-container {
+  background: var(--tbk-sand);
+  border: 1px solid var(--tbk-gold);
+  outline: 1px solid var(--tbk-gold);
+  outline-offset: 4px;
+  padding: 16px;
+}
+#rebuy-bundle-widget #rebuy-bundle-flex-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Products */
+#rebuy-bundle-widget #rebuy-bundle-products-section {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+}
+#rebuy-bundle-widget .rebuy-bundle-product-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 150px;
+  margin: 0;
+  padding: 10px;
+  background: var(--tbk-cream);
+  border: 1px solid var(--tbk-sand-line);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color .2s ease, opacity .2s ease;
+}
+#rebuy-bundle-widget .rebuy-bundle-product-item:not(.rebuy-product-unselected) {
+  border-color: var(--tbk-maroon);
+}
+#rebuy-bundle-widget .rebuy-product-unselected .rebuy-product-image-area,
+#rebuy-bundle-widget .rebuy-product-unselected .rebuy-product-title,
+#rebuy-bundle-widget .rebuy-product-unselected .rebuy-product-price {
+  opacity: .45;
+}
+
+/* Checkbox */
+#rebuy-bundle-widget .rebuy-product-checkbox-wrapper {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  line-height: 0;
+}
+#rebuy-bundle-widget input.rebuy-product-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: var(--tbk-cream);
+  border: 2px solid var(--tbk-cream);
+  box-shadow: 0 0 0 1px var(--tbk-maroon), 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+#rebuy-bundle-widget input.rebuy-product-checkbox:checked {
+  background: var(--tbk-gold);
+}
+#rebuy-bundle-widget input.rebuy-product-checkbox::before {
+  content: none;
+}
+#rebuy-bundle-widget input.rebuy-product-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 7px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--tbk-maroon);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* Image */
+#rebuy-bundle-widget .rebuy-product-image-area {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--tbk-sand-deep);
+}
+#rebuy-bundle-widget .rebuy-product-link {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+#rebuy-bundle-widget .rebuy-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Details */
+#rebuy-bundle-widget .rebuy-product-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+}
+#rebuy-bundle-widget .rebuy-product-title {
+  margin: 0;
+  min-height: 36px;
+  font-family: var(--tbk-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tbk-ink);
+}
+#rebuy-bundle-widget .rebuy-product-title-link {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+#rebuy-bundle-widget .rebuy-product-title-link:hover {
+  color: var(--tbk-maroon);
+}
+#rebuy-bundle-widget .rebuy-product-price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+}
+#rebuy-bundle-widget .rebuy-product-price .rebuy-money {
+  font-family: var(--tbk-price);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tbk-ink);
+}
+#rebuy-bundle-widget .rebuy-money.compare-at {
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: line-through;
+  opacity: .6;
+}
+
+/* Variant dropdown */
+#rebuy-bundle-widget .rebuy-product-options {
+  width: 100%;
+  margin-top: auto;
+}
+#rebuy-bundle-widget select.rebuy-product-variant-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 28px 0 10px;
+  font-family: var(--tbk-body);
+  font-size: 13px;
+  color: var(--tbk-ink);
+  background-color: var(--tbk-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23570F13' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  border: 1px solid var(--tbk-ink);
+  cursor: pointer;
+}
+
+/* Plus divider */
+#rebuy-bundle-widget .rebuy-product-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+}
+#rebuy-bundle-widget .rebuy-plus-icon {
+  font-family: var(--tbk-display);
+  font-size: 22px;
+  color: var(--tbk-maroon);
+}
+
+/* Summary panel */
+#rebuy-bundle-widget #rebuy-bundle-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--tbk-cream);
+  background: var(--tbk-maroon);
+  outline: 1px solid var(--tbk-gold);
+  outline-offset: -7px;
+}
+#rebuy-bundle-widget #rebuy-bundle-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#rebuy-bundle-widget .rebuy-bundle-total-label {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tbk-gold);
+}
+#rebuy-bundle-widget .rebuy-bundle-total-price {
+  font-family: var(--tbk-price);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--tbk-cream);
+}
+#rebuy-bundle-widget .rebuy-bundle-total .rebuy-money.compare-at {
+  color: var(--tbk-cream);
+}
+#rebuy-bundle-widget .rebuy-bundle-tax-note {
+  font-size: 11px;
+  opacity: .75;
+}
+#rebuy-bundle-widget .rebuy-bundle-savings-badge {
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--tbk-maroon);
+  background: var(--tbk-gold);
+}
+
+/* Button */
+#rebuy-bundle-widget #rebuy-add-to-cart-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--tbk-button);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tbk-maroon);
+  background: var(--tbk-cream);
+  border: 1px solid var(--tbk-cream);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+#rebuy-bundle-widget #rebuy-add-to-cart-button:hover {
+  background: var(--tbk-gold);
+  border-color: var(--tbk-gold);
+}
+#rebuy-bundle-widget #rebuy-add-to-cart-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+#rebuy-bundle-widget input:focus-visible,
+#rebuy-bundle-widget select:focus-visible,
+#rebuy-bundle-widget button:focus-visible {
+  outline: 2px solid var(--tbk-gold);
+  outline-offset: 2px;
+}
+
+/* Loader */
+#rebuy-bundle-widget .rebuy-btn-loader {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(87, 15, 19, 0.3);
+  border-top-color: #570F13;
+  border-radius: 50% !important;
+  animation: rebuySpin .7s linear infinite;
+}
+#rebuy-bundle-widget #rebuy-add-to-cart-button.rebuy-loading .rebuy-btn-text {
+  display: none;
+}
+#rebuy-bundle-widget #rebuy-add-to-cart-button.rebuy-loading .rebuy-btn-loader {
+  display: inline-block;
+}
+#rebuy-bundle-widget #rebuy-add-to-cart-button.rebuy-loading {
+  pointer-events: none;
+  opacity: .9;
+}
+@keyframes rebuySpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Narrow column: summary moves below the products */
+@container (max-width: 760px) {
+  #rebuy-bundle-widget #rebuy-bundle-flex-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Mobile: one product per row */
+@container (max-width: 520px) {
+  #rebuy-bundle-widget #rebuy-bundle-title {
+    font-size: 26px;
+  }
+  #rebuy-bundle-widget #rebuy-bundle-container {
+    padding: 10px;
+  }
+  #rebuy-bundle-widget #rebuy-bundle-products-section {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+  }
+  #rebuy-bundle-widget .rebuy-bundle-product-item {
+    display: grid;
+    grid-template-columns: 20px 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  #rebuy-bundle-widget .rebuy-product-checkbox-wrapper {
+    position: static;
+  }
+  #rebuy-bundle-widget .rebuy-product-details {
+    align-items: flex-start;
+    padding-top: 0;
+  }
+  #rebuy-bundle-widget .rebuy-product-title {
+    min-height: 0;
+  }
+  #rebuy-bundle-widget .rebuy-product-price {
+    justify-content: flex-start;
+  }
+  #rebuy-bundle-widget .rebuy-product-options {
+    margin-top: 0;
+    max-width: 180px;
+  }
+  #rebuy-bundle-widget .rebuy-product-divider {
+    flex: 0 0 22px;
+  }
+
+  /* Compact summary: total row on top, full-width button below */
+  #rebuy-bundle-widget #rebuy-bundle-summary {
+    gap: 12px;
+    padding: 16px;
+    outline-offset: -5px;
+  }
+  #rebuy-bundle-widget #rebuy-bundle-total {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    text-align: left;
+  }
+  #rebuy-bundle-widget .rebuy-bundle-total-label {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 11px;
+  }
+  #rebuy-bundle-widget .rebuy-bundle-tax-note {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 10px;
+  }
+  #rebuy-bundle-widget .rebuy-bundle-total-price {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  #rebuy-bundle-widget .rebuy-bundle-savings-badge {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    padding: 1px 8px;
+    font-size: 10px;
+  }
+  #rebuy-bundle-widget .rebuy-bundle-total .rebuy-money.compare-at {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+  }
+  #rebuy-bundle-widget #rebuy-bundle-actions {
+    width: 100%;
+  }
+  #rebuy-bundle-widget #rebuy-add-to-cart-button {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+</style>
