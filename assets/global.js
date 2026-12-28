@@ -949,15 +949,24 @@ class AddToCart extends HTMLElement {
     const variantId = this.dataset.variantId;
     // Optional data-quantity (the add-on popup's stepper sets it); cards add one.
     const quantity = Math.max(1, parseInt(this.dataset.quantity, 10) || 1);
+    // Optional data-properties: a JSON object of line item properties (the Jhola
+    // popup sets {"Colour": "Red"} so the chosen colour travels with the line).
+    let properties = null;
+    try {
+      properties = this.dataset.properties ? JSON.parse(this.dataset.properties) : null;
+    } catch (e) {
+      properties = null;
+    }
 
     if (variantId) {
       if (document.body.classList.contains('template-cart') || !theme.shopSettings.cartDrawer) {
-        Shopify.postLink(theme.routes.cart_add_url, {
-          parameters: {
-            id: variantId,
-            quantity: quantity
-          },
-        });
+        const parameters = { id: variantId, quantity: quantity };
+        if (properties) {
+          Object.keys(properties).forEach((key) => {
+            parameters[`properties[${key}]`] = properties[key];
+          });
+        }
+        Shopify.postLink(theme.routes.cart_add_url, { parameters });
         return;
       }
 
@@ -965,12 +974,14 @@ class AddToCart extends HTMLElement {
       this.classList.add('loading');
       const sections = this.miniCart ? this.miniCart.getSectionsToRender().map((section) => section.id) : [];
 
-      const body = JSON.stringify({
+      const payload = {
         id: variantId,
         quantity: quantity,
         sections: sections,
         sections_url: window.location.pathname
-      });
+      };
+      if (properties) payload.properties = properties;
+      const body = JSON.stringify(payload);
 
       fetch(`${theme.routes.cart_add_url}`, { ...fetchConfig('javascript'), body })
         .then((response) => response.json())

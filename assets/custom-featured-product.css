@@ -194,6 +194,15 @@
     margin: 0;
 }
 
+/* Setting "Description lines": cut off after that many lines with an ellipsis. */
+.custom-featured-product-left-description--clamped p:not(:empty) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--description-lines);
+    line-clamp: var(--description-lines);
+    overflow: hidden;
+}
+
 /* ---- Purchase row: size / price / tax note, stepper opposite ----
    A sibling of the upper and lower blocks rather than the tail of the upper
    one, so the card's space-between splits the slack evenly above and below
@@ -633,4 +642,11 @@
         font-size: var(--font-featured-product-heading-size-xs);
         line-height: var(--font-featured-product-heading-line-height-xs);
     }
+}
+
+/* Focused by the add-on guard when it brings the shopper back up to this
+   section (assets/addon-guard.js): a landing point for the keyboard, not a
+   control, so no ring. */
+.custom-featured-product-container[data-featured-product-section]:focus {
+  outline: none;
 }

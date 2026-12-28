@@ -11,6 +11,9 @@
  *   while an anchor is in the cart (snippets/cart-recommendations.liquid).
  * - A page that loads with such a cart (e.g. after the cart page's full-page
  *   remove link) cleans it up straight away.
+ * - On the homepage, where the anchors have sections of their own, a refused add
+ *   doesn't leave the shopper stranded: once the notice has had a moment on screen
+ *   the page glides up to the anchor's section (see "Guide" below).
  *
  * Every cart write in the theme goes through fetch(), so wrapping fetch covers the
  * product form, the + buttons on suggestion cards, the drawer's quantity controls
@@ -22,6 +25,8 @@
   const rules = ((config && config.rules) || [])
     .map((rule) => ({
       title: rule.title,
+      handle: rule.handle,
+      anchorHandles: (rule.anchorHandles || []).filter(Boolean),
       variantIds: new Set((rule.variantIds || []).map(String).filter(Boolean)),
       anchorIds: new Set((rule.anchorVariantIds || []).map(String).filter(Boolean)),
       anchorTitles: (rule.anchorTitles || []).filter(Boolean),
@@ -99,18 +104,33 @@
 
   let toast;
   let toastTimer;
+  const hideNotice = () => {
+    if (!toast) return;
+    toast.style.opacity = '0';
+    toast.style.transform = 'translate(-50%, 1rem)';
+  };
+  const holdNotice = (ms) => {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideNotice, ms);
+  };
   const notify = (text) => {
     if (!toast) {
       toast = document.createElement('div');
       toast.className = 'addon-guard-toast';
       toast.setAttribute('role', 'status');
       toast.setAttribute('aria-live', 'polite');
+      // Previewing an unpublished theme, Shopify pins its preview bar across the
+      // bottom of the page, above everything in it: sit clear of it there.
+      const previewing = Boolean(window.Shopify && Shopify.theme && Shopify.theme.role && Shopify.theme.role !== 'main');
       Object.assign(toast.style, {
         position: 'fixed',
         left: '50%',
-        bottom: '2.4rem',
+        bottom: previewing ? '9rem' : '2.4rem',
         transform: 'translate(-50%, 1rem)',
         zIndex: '2147483000',
+        // Centred from left: 50%, it would otherwise only get the right half of
+        // the screen to fill, and wrap into a narrow column on a phone.
+        width: 'max-content',
         maxWidth: 'calc(100vw - 3.2rem)',
         padding: '1.2rem 2rem',
         background: '#181818',
@@ -124,18 +144,95 @@
         transition: 'opacity 0.2s ease, transform 0.2s ease',
         pointerEvents: 'none',
       });
-      document.body.appendChild(toast);
     }
+    // A modal <dialog> (the add-on popup) sits in the top layer, above anything
+    // in body however high its z-index; show the toast inside the open one.
+    let host = document.body;
+    document.querySelectorAll('dialog[open]').forEach((dialog) => {
+      try {
+        if (dialog.matches(':modal')) host = dialog;
+      } catch (e) {
+        /* :modal unsupported: keep body */
+      }
+    });
+    if (toast.parentNode !== host) host.appendChild(toast);
     toast.textContent = text;
     requestAnimationFrame(() => {
       toast.style.opacity = '1';
       toast.style.transform = 'translate(-50%, 0)';
     });
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.style.opacity = '0';
-      toast.style.transform = 'translate(-50%, 1rem)';
-    }, 3500);
+    holdNotice(3500);
+  };
+
+  /* ---- Guide ------------------------------------------------------------------
+     The homepage's bhujia sections carry data-featured-product-section="<handle>"
+     (sections/custom-featured-product.liquid, homepage only). When an add-on is
+     refused on a page that has one of its anchors' sections, the notice shows
+     first; a moment later the page scrolls smoothly up to the first anchor that
+     has one (in addon-anchors order, so Paraat Bhujia for both Gathri and Jhola),
+     landing just under the sticky header. An add-on popup the add came from is
+     closed first, keeping the notice on screen. The shopper scrolling on their own
+     in the meantime calls it off, and so does an open drawer holding the page. */
+
+  const GUIDE_DELAY = 1200;
+  const USER_SCROLL = ['wheel', 'touchmove'];
+  let guideTimer;
+
+  const anchorSectionFor = (rule) => {
+    for (const handle of rule.anchorHandles) {
+      const section = document.querySelector(`[data-featured-product-section="${CSS.escape(handle)}"]`);
+      if (section) return section;
+    }
+    return null;
+  };
+
+  const stopGuide = () => {
+    clearTimeout(guideTimer);
+    USER_SCROLL.forEach((type) => window.removeEventListener(type, stopGuide));
+  };
+
+  const scrollToSection = (section) => {
+    const header = document.querySelector('.section-header');
+    const offset = header ? header.getBoundingClientRect().height : 0;
+    const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - offset);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Keyboard and screen-reader users follow the page: Tab carries on from here.
+    if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+    // The site's own smooth scrolling (Lenis, assets/smooth-scroll.js) drives the
+    // page and cuts a native smooth scroll short, so go through it when it's there.
+    const lenis = window.lenis;
+    if (lenis && typeof lenis.scrollTo === 'function' && !lenis.isStopped && !reduceMotion) {
+      lenis.scrollTo(top, { duration: 1.6 });
+    } else {
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  };
+
+  const guide = (rule) => {
+    const section = anchorSectionFor(rule);
+    if (!section) return;
+    stopGuide();
+    USER_SCROLL.forEach((type) => window.addEventListener(type, stopGuide, { passive: true }));
+    guideTimer = setTimeout(() => {
+      stopGuide();
+      if (window.scrollLock && window.scrollLock.isLocked()) return;
+      const popup = document.querySelector('dialog[data-addon-popup-dialog][open]');
+      if (popup) {
+        if (toast && popup.contains(toast)) document.body.appendChild(toast);
+        popup.close();
+      }
+      // After the popup has handed focus back, so nothing undoes the scroll.
+      requestAnimationFrame(() => {
+        scrollToSection(section);
+        holdNotice(3500);
+      });
+    }, GUIDE_DELAY);
+  };
+
+  const refuse = (rule) => {
+    notify(messageFor(rule));
+    guide(rule);
   };
 
   /* ---- Cleanup --------------------------------------------------------------- */
@@ -215,11 +312,13 @@
         const available = inCart.concat(ids);
         const blocked = addonRules.find((rule) => !anchored(rule, available));
         if (blocked) {
-          const message = messageFor(blocked);
-          notify(message);
+          refuse(blocked);
           // Same shape Shopify uses for a refused add, so existing callers treat it
           // as an ordinary error rather than crashing on an unexpected body.
-          return new Response(JSON.stringify({ status: 422, message: 'Cart Error', description: message }), {
+          // addon_guard marks it as already explained by the notice, so the product
+          // form doesn't print the same message inline as well.
+          const body = { status: 422, message: 'Cart Error', description: messageFor(blocked), addon_guard: true };
+          return new Response(JSON.stringify(body), {
             status: 422,
             headers: { 'Content-Type': 'application/json' },
           });
@@ -230,6 +329,28 @@
     const response = await nativeFetch(input, init);
     if (response.ok) cleanup();
     return response;
+  };
+
+  /* ---- Ask first ------------------------------------------------------------
+     For a control that stands in for an add-to-cart button without adding
+     anything itself (the homepage Jhola CTA opens its colour popup): resolves
+     false, after telling the shopper and guiding them as a refused add would,
+     when the cart as it stands can't take the add-on. Any doubt (unknown handle,
+     cart unreadable) resolves true; the add itself is still guarded. */
+  window.TBKAddonGuard = {
+    allows: async (handle) => {
+      const rule = rules.find((candidate) => candidate.handle === handle);
+      if (!rule) return true;
+      let inCart;
+      try {
+        inCart = (await getCart()).items.map((item) => item.variant_id);
+      } catch (e) {
+        return true;
+      }
+      if (anchored(rule, inCart)) return true;
+      refuse(rule);
+      return false;
+    },
   };
 
   if (config.cleanupOnLoad) {

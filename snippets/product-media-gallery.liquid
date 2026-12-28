@@ -12,11 +12,14 @@
 {% endcomment %}
 {%- liquid
   comment
-    Draft theme: today's product tiles live in custom.gallery_v2 (file list) so the
-    live store's product photos stay untouched. Falls back to the product media.
+    Draft theme: product tiles come from custom.gallery_v3 (file list: the tiles plus the
+    ingredients and nutrition tables, 25 Dec), else custom.gallery_v2, else the product
+    media. The live theme reads only gallery_v2, so gallery_v3 never shows there.
   endcomment
   assign gallery_media = product.media
-  if product.metafields.custom.gallery_v2.value != blank
+  if product.metafields.custom.gallery_v3.value != blank
+    assign gallery_media = product.metafields.custom.gallery_v3.value
+  elsif product.metafields.custom.gallery_v2.value != blank
     assign gallery_media = product.metafields.custom.gallery_v2.value
   endif
 -%}

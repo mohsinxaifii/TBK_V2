@@ -93,9 +93,11 @@
             {%- assign rule_anchor_titles = rule_anchor_titles | split: '|' -%}
             {
               title: {{ rule_addon.title | default: rule_parts[0] | json }},
+              handle: {{ rule_parts[0] | strip | json }},
               variantIds: {{ rule_addon.variants | map: 'id' | json }},
               anchorVariantIds: {{ rule_anchor_ids | split: ',' | json }},
-              anchorTitles: {{ rule_anchor_titles | json }}
+              anchorTitles: {{ rule_anchor_titles | json }},
+              anchorHandles: {{ rule_anchor_handles | json }}
             }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ],

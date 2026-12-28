@@ -56,7 +56,9 @@ if (!customElements.get('product-form')) {
                 errors: response.errors || response.description,
                 message: response.message,
               });
-              this.handleErrorMessage(response.description);
+              // A refusal from the add-on guard (assets/addon-guard.js) has already
+              // been explained in its own notice; don't print it here as well.
+              if (!response.addon_guard) this.handleErrorMessage(response.description);
               this.dispatchCartErrorEvent(response.description || response.message, 'INVALID');
               linesUpdateDeferred?.reject(new Error(response.description || response.message));
 
