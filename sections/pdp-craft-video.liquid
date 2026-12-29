@@ -55,11 +55,12 @@
             sizes="80vw"
           >
           <img
-            src="{{ image | image_url: width: 738 }}"
+            src="{{ image | image_url: width: 900 }}"
             srcset="
               {{ image | image_url: width: 450 }} 450w,
               {{ image | image_url: width: 600 }} 600w,
-              {{ image | image_url: width: 738 }} 738w
+              {{ image | image_url: width: 738 }} 738w,
+              {{ image | image_url: width: 900 }} 900w
             "
             sizes="(min-width: 750px) 42vw, 80vw"
             width="{{ image.width }}"
