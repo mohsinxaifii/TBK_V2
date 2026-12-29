@@ -747,6 +747,29 @@ theme.config = theme.config || {
     /iP(hone|ad|od)/.test(window.navigator.userAgent) ||
     (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1),
 };
+
+/*
+  Rebuy's Smart Cart, once it has loaded, is the cart: it opens itself on every
+  add and on the cart icon. Opening this drawer as well put it underneath, and
+  closing the Smart Cart then left this drawer's backdrop and page-scroll lock
+  behind -- the page stayed blurred and would not scroll. So every code path
+  that opens this drawer asks here first and, while the Smart Cart is on, shows
+  that instead. Rebuy adds smart-cart--enabled only once its cart has rendered,
+  so with the Smart Cart off (or not loaded yet) this drawer works as before.
+  Rebuy's show() does nothing when its cart is already open.
+*/
+theme.smartCart = {
+  active() {
+    const smartCart = window.Rebuy && window.Rebuy.SmartCart;
+    return Boolean(
+      smartCart && typeof smartCart.show === 'function' && document.body.classList.contains('smart-cart--enabled')
+    );
+  },
+  show() {
+    window.Rebuy.SmartCart.show();
+  },
+};
+
 class CartDrawer extends MenuDrawer {
   static CLASS_OPEN = 'mini-cart--open';
   static CLASS_OPENING = 'mini-cart--opening';
@@ -889,7 +912,9 @@ class CartDrawer extends MenuDrawer {
         cartIconBubbleElement.innerHTML = cartIconBubble.innerHTML;
       }
 
-      if (event?.detail?.open === true) this.openMenuDrawer();
+      if (event?.detail?.open === true) {
+        theme.smartCart.active() ? theme.smartCart.show() : this.openMenuDrawer();
+      }
     } catch (error) {
       console.error('Error refreshing cart:', error);
     }

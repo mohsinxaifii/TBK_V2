@@ -40,6 +40,14 @@ class MiniCart extends HTMLElement {
   }
 
   open() {
+    // Rebuy's Smart Cart, when it is on, is the cart: show it instead of
+    // stacking this drawer (and its scroll lock) underneath. See
+    // theme.smartCart in global.js.
+    if (window.theme && theme.smartCart && theme.smartCart.active()) {
+      theme.smartCart.show();
+      return;
+    }
+
     const detailsElement = this.drawer.querySelector('details');
     if (detailsElement.hasAttribute('open')) {
       return;
